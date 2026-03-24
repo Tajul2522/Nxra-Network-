@@ -1,0 +1,4117 @@
+<!DOCTYPE html>
+<html lag="en">
+<head>
+    <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NXRA NETWORK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #1a1a2e;
+}
+
+body {
+    position: fixed;
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    height: 100%; 
+    position: relative;
+    overflow-y: auto; 
+    overflow-x: hidden;
+    overscroll-behavior-y: contain; 
+    -webkit-overflow-scrolling: touch; 
+    background-color: #1a1a2e;  
+    border-left: 1px solid #333;
+    border-right: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.navbar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    height: 75px;
+    background: #16213e;
+    z-index: 10000;
+    border-top: 1px solid #333;
+}
+
+/* Logout Button Specific Style to ensure Red color */
+.logout-item {
+    border: 1px solid #e74c3c !important;
+    margin-top: 20px;
+}
+
+.logout-item span, .logout-item i {
+    color: #e74c3c !important;
+}
+/* === CSS Styling === */
+:root {
+    --primary: #6C63FF;
+    --dark: #1a1a2e;
+    --dark-card: #16213e;
+    --text: #ffffff;
+    --text-muted: #a0a0a0;
+    --accent: #0f3460;
+    --success: #2ecc71;
+    --danger: #e74c3c;
+    --gold: #FFD700;
+    --silver: #C0C0C0;
+    --bronze: #CD7F32;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-x pan-y; /* Prevents zooming but allows scrolling */
+}
+
+body {
+    background-color: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+
+/* === Authentication Screens === */
+.auth-screen {
+    padding: 60px 20px 60px 20px !important; 
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; 
+    min-height: 100vh;
+    box-sizing: border-box;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.auth-footer {
+    margin-top: 40px; 
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.auth-screen h1 {
+    color: var(--primary);
+    margin-bottom: 20px;
+    text-align: center;
+    margin-top: 20px; 
+}
+
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 15px;
+    background: var(--dark-card);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    color: white;
+    outline: none;
+    font-size: 16px;
+}
+
+::placeholder { color: #777; opacity: 1; }
+
+.input-group input:focus {
+    border-color: var(--primary);
+}
+
+/* NEW: Password Wrapper Styling */
+.pass-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.toggle-pass {
+    position: absolute;
+    right: 15px;
+    color: #777;
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 10;
+}
+
+.terms-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: rgba(255,255,255,0.05);
+    padding: 10px;
+    border-radius: 8px;
+}
+.terms-container input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    cursor: pointer;
+}
+.terms-container label {
+    font-size: 12px;
+    color: #ccc;
+    line-height: 1.4;
+    cursor: pointer;
+}
+.terms-link {
+    color: var(--primary);
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 9999;
+    display: none; justify-content: center; align-items: center; padding: 20px;
+}
+.modal-content {
+    background: var(--dark-card); width: 100%; max-width: 400px;
+    max-height: 80vh; border-radius: 15px; padding: 25px;
+    overflow-y: auto; position: relative; border: 1px solid var(--accent);
+}
+.modal-content h3 { color: var(--primary); margin-bottom: 15px; }
+.modal-content p { font-size: 13px; color: #bbb; line-height: 1.6; margin-bottom: 10px; }
+
+.btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(108, 99, 255, 0.3);
+}
+
+.btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.btn-claim {
+    background: var(--success) !important;
+    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4) !important;
+    animation: pulse 2s infinite;
+}
+
+/* === Google Button Style === */
+.google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 5px auto 15px;
+    padding: 10px;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 14px;
+    background: transparent;
+    border: none;
+    transition: 0.3s;
+}
+.google-btn i {
+    font-size: 18px;
+}
+.google-btn:hover {
+    color: var(--primary);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+/* === UPDATED Custom Toast Notification (SMS Style - GREEN Text) === */
+.toast-message {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: none !important; /* No background */
+    color: var(--success);      /* GREEN color */
+    padding: 10px;
+    border: none !important;
+    border-radius: 0;
+    font-size: 15px;
+    font-weight: 600;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 10000;
+    box-shadow: none !important; /* No shadow */
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    pointer-events: none;
+}
+.toast-message.show {
+    opacity: 1;
+    visibility: visible;
+    bottom: 110px;
+}
+
+.link {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--primary);
+    cursor: pointer;
+    padding: 10px;
+}
+
+/* === Main App === */
+.main-app {
+    display: none;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 15px;
+    background: rgba(22, 33, 62, 0.95);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    border-bottom: 1px solid var(--accent);
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.content {
+    padding: 20px;
+}
+
+.activity-container {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+    position: relative;
+}
+
+.activity-circle {
+    width: 200px;
+    height: 200px;
+    border: 10px solid var(--dark-card);
+    border-top: 10px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 2s linear infinite;
+    animation-play-state: paused;
+    position: absolute;
+}
+
+.activity-circle.active {
+    animation-play-state: running;
+    border-top-color: var(--success);
+}
+
+.timer-box {
+    width: 200px;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+.reward-card, .referral-box, .setting-item {
+    background: var(--dark-card);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #2a2a40;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.navbar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    height: 80px;
+    background: var(--dark-card);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #333;
+    z-index: 1000;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+    padding-bottom: 10px;
+}
+
+.nav-item {
+    color: #777;
+    text-align: center;
+    font-size: 12px;
+    cursor: pointer;
+    width: 25%;
+}
+
+.nav-item.active {
+    color: var(--primary);
+}
+
+.nav-item i {
+    font-size: 24px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+
+.spinner {
+    width: 40px; height: 40px; border: 4px solid #333;
+    border-top: 4px solid var(--primary); border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.status-badge {
+    font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-left: 5px;
+}
+.status-online { background-color: rgba(46, 204, 113, 0.2); color: #2ecc71; border: 1px solid #2ecc71; }
+.status-offline { background-color: rgba(231, 76, 60, 0.2); color: #e74c3c; border: 1px solid #e74c3c; }
+
+.leaderboard-screen, .checkin-screen {
+    background: var(--dark);
+    min-height: 100vh;
+    width: 100%;
+    padding-bottom: 20px;
+}
+
+.podium-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin: 30px 0;
+    padding: 0 10px;
+}
+.podium-box {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.rank-1 { z-index: 2; margin-bottom: 20px; }
+.rank-1 .avatar-circle {
+    width: 90px; height: 90px; border: 4px solid var(--gold); border-radius: 50%;
+    background: #2a2a2a; display: flex; justify-content: center; align-items: center;
+    font-size: 30px; color: var(--gold); margin-bottom: 10px;
+}
+.rank-1 .user-name { font-weight: bold; font-size: 16px; color: white; }
+.rank-1 .user-bal { font-size: 12px; color: var(--success); }
+.rank-1 .crown { position: absolute; top: -25px; color: var(--gold); font-size: 24px; animation: bounce 2s infinite; }
+
+.rank-2, .rank-3 { z-index: 1; margin: 0 10px; }
+.rank-2 .avatar-circle { border-color: var(--silver); color: var(--silver); width: 70px; height: 70px; font-size: 24px; }
+.rank-3 .avatar-circle { border-color: var(--bronze); color: var(--bronze); width: 70px; height: 70px; font-size: 24px; }
+
+.avatar-circle { background: #222; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 5px; }
+
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+.rank-menu-container {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 15px 10px;
+    border-bottom: 1px solid #333;
+    background: rgba(22, 33, 62, 0.5);
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    position: relative; 
+    z-index: 9999;      /* Keeps the button on top */
+    display: block;     /* Ensure visibility */
+}
+.rank-menu-container::-webkit-scrollbar { display: none; }
+
+.rank-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    margin-right: 10px;
+    background: var(--dark-card);
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    color: #aaa;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.rank-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.lb-list-area { padding: 15px; }
+
+.lb-user-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: var(--dark-card);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    border: 1px solid #333;
+}
+
+.checkin-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 15px;
+    margin-top: 10px;
+}
+.checkin-box {
+    background: var(--dark-card);
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 15px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.checkin-box h4 { font-size: 12px; color: #aaa; margin-bottom: 5px; }
+.checkin-box span { font-weight: bold; color: white; font-size: 13px; }
+
+.checkin-box.active {
+    border: 2px solid var(--primary);
+    background: rgba(108, 99, 255, 0.1);
+}
+.checkin-box.completed {
+    background: rgba(46, 204, 113, 0.2);
+    border: 1px solid var(--success);
+}
+.checkin-box.completed::after {
+    content: '✓';
+    position: absolute;
+    top: 2px;
+    right: 5px;
+    color: var(--success);
+    font-size: 12px;
+}
+.checkin-box.locked {
+    opacity: 0.5;
+}
+.checkin-box.special {
+    border: 1px solid var(--gold);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.country-selector-trigger {
+    width: 120px; 
+    padding: 15px; 
+    background: var(--dark-card); 
+    border: 1px solid var(--accent); 
+    border-radius: 10px; 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+}
+.country-modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 5000; 
+    display: flex; justify-content: center; align-items: flex-end;
+}
+.country-modal-content {
+    background: var(--dark-card); width: 100%; max-width: 480px; height: 70vh; 
+    border-radius: 20px 20px 0 0; padding: 20px; display: flex; flex-direction: column; 
+    animation: slideUp 0.3s; border-top: 1px solid #333;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+.country-item {
+    display: flex; align-items: center; padding: 12px; border-bottom: 1px solid #2a2a40; cursor: pointer;
+}
+.country-item:hover { background: rgba(108, 99, 255, 0.1); }
+.country-flag { font-size: 24px; margin-right: 15px; }
+.country-name { font-size: 14px; color: white; flex: 1; }
+.country-code { font-size: 14px; color: var(--primary); font-weight: bold; }
+
+/* Chest Animation (Idle) */
+#treasure-chest {
+    animation: chestHover 3s infinite ease-in-out;
+}
+
+@keyframes chestHover {
+    0%, 100% { transform: translateY(0) rotateX(-5deg); }
+    50% { transform: translateY(-10px) rotateX(5deg); }
+}
+
+/* Chest Opening Animation */
+.lid-open {
+    transform: rotateX(-110deg) translateY(-20px) !important;
+}
+
+.treasures-reveal {
+    opacity: 1 !important;
+    transform: translateY(-70px) scale(1.6);
+    text-shadow: 0 0 20px rgba(255,215,0,0.8);
+}
+
+/* Sparkling Jewels Animation */
+#chest-treasures {
+    animation: sparkle 1.5s infinite alternate;
+}
+
+@keyframes sparkle {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.5) drop-shadow(0 0 10px gold); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#custom-splash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1a1a2e; /* App background color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999999; /* Ensure it stays on top */
+    transition: opacity 0.5s ease;
+}
+
+.splash-content {
+    text-align: center;
+}
+
+.splash-logo {
+    font-size: 80px;
+    color: #6C63FF;
+    margin-bottom: 25px;
+    animation: pulse 2s infinite;
+}
+
+.splash-title {
+    color: white;
+    font-size: 20px;
+    letter-spacing: 3px;
+    font-weight: 500;
+}
+
+.splash-loader {
+    width: 50px;
+    height: 5px;
+    background: #333;
+    margin: 20px auto;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.splash-loader::after {
+    content: '';
+    position: absolute;
+    width: 40%;
+    height: 100%;
+    background: #6C63FF;
+    animation: loadingMove 1.5s infinite linear;
+}
+
+@keyframes loadingMove {
+    0% { left: -40%; }
+    100% { left: 100%; }
+}
+
+.splash-logo-img {
+    width: 100px; /* Logo dimensions */
+    height: 100px;
+    border-radius: 25px; /* Rounded corners */
+    margin-bottom: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    animation: pulse 2s infinite;
+}
+
+/* Icon Wrapper Design */
+.icon-wrapper {
+    width: 70px;
+    height: 70px;
+    background: rgba(108, 99, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    border: 1px solid rgba(108, 99, 255, 0.3);
+    transition: all 0.5s ease;
+}
+
+#activity-icon {
+    font-size: 30px;
+    color: var(--primary);
+    transition: all 0.5s ease;
+}
+
+/* Active State Design */
+.running-glow {
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.6);
+    background: rgba(46, 204, 113, 0.2) !important;
+    border-color: #2ecc71 !important;
+    animation: pulse-glow 2s infinite;
+}
+
+/* Status Badge Design */
+.status-badge-mini {
+    font-size: 10px;
+    background: var(--accent);
+    padding: 3px 12px;
+    border-radius: 20px;
+    color: #aaa;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+@keyframes pulse-glow {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Unique Button Design during Activity */
+.btn-running {
+    background: rgba(46, 204, 113, 0.1) !important; 
+    color: #2ecc71 !important; 
+    border: 2px solid #2ecc71 !important; 
+    box-shadow: 0 0 15px rgba(46, 204, 113, 0.4) !important; 
+    animation: pulse-border 2s infinite !important; 
+    opacity: 1 !important; 
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Button Pulse Animation */
+@keyframes pulse-border {
+    0% { box-shadow: 0 0 5px rgba(46, 204, 113, 0.4); transform: scale(1); }
+    50% { box-shadow: 0 0 20px rgba(46, 204, 113, 0.6); transform: scale(1.01); }
+    100% { box-shadow: 0 0 5px rgba(46, 204, 113, 0.4); transform: scale(1); }
+}
+
+/* User Header Design */
+.user-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px 15px; 
+}
+.user-info { display: flex; gap: 12px; align-items: center; }
+.avatar-sm {
+    width: 45px; height: 45px;
+    background: linear-gradient(135deg, var(--primary), #3b30ff);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: white;
+}
+.user-info h4 { font-size: 16px; margin: 0; }
+.user-info small { color: #777; font-size: 11px; }
+
+/* Professional Wallet Card */
+.balance-card {
+    background: linear-gradient(135deg, #6C63FF 0%, #3b30ff 100%);
+    padding: 25px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    box-shadow: 0 10px 25px rgba(108, 99, 255, 0.4);
+    margin: 0 15px 30px 15px; 
+    display: block; 
+}
+.balance-card::before {
+    content: ''; position: absolute; top: -50px; right: -50px;
+    width: 150px; height: 150px;
+    background: rgba(255,255,255,0.1); border-radius: 50%;
+}
+.balance-card p { font-size: 13px; opacity: 0.8; margin-bottom: 5px; }
+.balance-card h1 { font-size: 32px; font-weight: 700; margin: 0; }
+.balance-card .chip-icon { position: absolute; bottom: 20px; right: 20px; opacity: 0.5; font-size: 30px; }
+
+.rank-btn:active {
+    transform: scale(0.95); /* Button click effect */
+    transition: 0.1s;
+}
+
+#setting-tab .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    min-height: 65vh;
+}
+
+.setting-item {
+    margin-bottom: 18px !important;
+}
+
+.logout-item {
+    border: 1px solid #e74c3c !important;
+    margin-top: 15px !important;
+}
+
+.logout-item span, .logout-item i {
+    color: #e74c3c !important;
+}
+
+
+.auth-footer {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.link-item {
+    font-size: 14px;
+    color: #aaa;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.link-item:hover {
+    color: var(--primary);
+}
+
+.google-btn-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 25px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid #333;
+    border-radius: 12px;
+    color: white;
+    font-size: 14px;
+    width: 100%;
+    max-width: 280px;
+    cursor: pointer;
+}
+
+.google-btn-container:active {
+    transform: scale(0.98);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+
+
+
+.app-container {
+    padding-bottom: 0 !important;
+}
+
+.content-tab {
+    padding-bottom: 100px;
+    box-sizing: border-box;
+}
+
+.auth-screen {
+    padding-bottom: 40px !important;
+    min-height: 100vh;
+}
+
+.shiny-gradient-text {
+    background: linear-gradient(90deg, #00d2ff, #9d50bb, #00d2ff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineText 3s linear infinite;
+    display: inline-block;
+    filter: drop-shadow(0 0 5px rgba(157, 80, 187, 0.4));
+}
+
+@keyframes shineText {
+    to { background-position: 200% center; }
+}
+
+@keyframes shakeIcon {
+    0% { transform: rotate(0); }
+    10% { transform: rotate(15deg); }
+    20% { transform: rotate(-15deg); }
+    30% { transform: rotate(10deg); }
+    40% { transform: rotate(-10deg); }
+    50% { transform: rotate(0); }
+    100% { transform: rotate(0); }
+}
+
+#notif-bar:not(.hidden) {
+    animation: fadeInNotif 0.8s ease-out;
+}
+
+@keyframes fadeInNotif {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+
+
+* {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+
+/* Boost and Level Section - Color and Style Fix */
+.boost-container {
+    display: flex;
+    justify-content: space-between; 
+    width: 100%; 
+    padding: 0 5px; 
+    margin-top: -12px; 
+    margin-bottom: 25px; 
+    box-sizing: border-box;
+    background: transparent; /* কন্টেইনার যেন সাদা না হয় */
+}
+
+.boost-btn, .level-display {
+    width: 115px; 
+    height: 36px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 30px; 
+    border: 1.5px solid #4a54e1 !important; /* বর্ডার কালার নিশ্চিত করা হয়েছে */
+    background: #1e2342 !important; /* ডার্ক ব্যাকগ্রাউন্ড নিশ্চিত করা হয়েছে */
+    color: #ffffff !important; /* লেখার কালার সাদা */
+    font-size: 11px; 
+    font-weight: 500;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.boost-btn {
+    cursor: pointer;
+    gap: 6px;
+    outline: none;
+}
+
+/* বুস্ট বাটনের রকেট আইকন গোল্ডেন */
+.boost-btn i {
+    font-size: 12px;
+    color: #FFD700 !important;
+}
+
+.level-display {
+    flex-direction: column; 
+    line-height: 1.1;
+}
+
+.level-display span {
+    font-size: 7px; 
+    color: #aaa !important;
+    text-transform: uppercase;
+}
+
+/* লেভেলের লেখাটি গোল্ডেন */
+.level-display b {
+    font-size: 12px;
+    color: #FFD700 !important;
+}
+
+/* ক্লিক করলে কালার সামান্য পরিবর্তন হবে */
+.boost-btn:active {
+    background: #2a315e !important; 
+    transform: scale(0.95);
+}
+
+/* Event Grid Styling */
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 10px;
+}
+
+.event-card {
+    background: #16213e;
+    border: 1px dashed #444;
+    border-radius: 15px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+}
+
+.event-card.active {
+    border: 2px solid #FFD700;
+    background: rgba(255, 215, 0, 0.05);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+.event-card i { font-size: 24px; color: #555; margin-bottom: 8px; }
+.event-card.active i { color: #FFD700; font-size: 30px; }
+
+.card-label { font-size: 8px; color: #FFD700; position: absolute; top: 10px; font-weight: bold; }
+.card-title { font-size: 11px; color: white; font-weight: bold; margin-top: 5px; text-transform: uppercase; }
+.card-play { font-size: 9px; color: #2ecc71; margin-top: 5px; font-weight: bold; }
+
+.card-locked-text { font-size: 9px; color: #555; margin-top: 5px; text-transform: uppercase; }
+
+
+/* Professional Wheel CSS */
+.wheel-wrapper {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 20px auto;
+}
+
+.wheel-canvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 8px solid #2a2a40;
+    position: relative;
+    overflow: hidden;
+    transition: transform 4s cubic-bezier(0.1, 0, 0, 1);
+    background: #16213e;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(108, 99, 255, 0.3);
+}
+
+.pointer {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 30px;
+    background: #e74c3c;
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+    z-index: 10;
+}
+
+.wheel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    z-index: 5;
+    border: 4px solid #2a2a40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1a1a2e;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* Game Background Layer */
+#game-bg-layer {
+    position: fixed;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 0.6s ease;
+    z-index: -1;
+}
+
+/* Home State Background */
+.bg-home {
+    background-image: url('https://img.freepik.com/free-vector/candy-land-landscape-concept_23-2148737831.jpg');
+}
+
+/* Playing State Background */
+.bg-playing {
+    background-image: url('https://i.postimg.cc/d1x1sjRd/mobile-video-game-vector-background-4406706-1280.png');
+    filter: brightness(0.5);
+}
+
+/* Professional Game UI */
+.game-header-transparent {
+    background: rgba(15, 23, 42, 0.7) !important;
+    backdrop-filter: blur(10px);
+}
+
+.modern-points-card {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid var(--primary);
+    border-radius: 20px;
+    padding: 15px 20px;
+    margin: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.stat-pill {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    text-align: center;
+    padding: 8px 15px;
+    min-width: 90px;
+}
+
+
+</style>
+
+
+ 
+</head>
+
+<body>
+
+<!-- Splash Screen Section -->
+<div id="custom-splash">
+    <div class="splash-content">
+        
+        <!-- Logo Image -->
+        <img src="nxra.png" class="splash-logo-img"> 
+        
+        <h1 class="splash-title">NXRA NETWORK</h1>
+        <div class="splash-loader"></div>
+    </div>
+</div>
+
+    <!-- Terms & Conditions Modal -->
+    <div id="terms-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Terms & Conditions</h3>
+            <p><strong>1.  Activity Rules:</strong> Any attempt to use bots, automation scripts, or multiple accounts on the same device will lead to an immediate and permanent ban of all associated accounts. NXRA tokens rewarded via illegitimate activity will be forfeited.</p>
+            <p><strong>2. Financial Disclaimer:</strong> NXRA is a digital asset within this digital reward simulation environment. The value and liquidity are subject to project milestones. This is not a guaranteed financial investment.</p>
+            <p><strong>3. Security:</strong> You are responsible for maintaining the confidentiality of your password. We are not liable for any loss due to compromised account credentials.</p>
+            <p><strong>4. Rewards Disclaimer:</strong> This app is a community-based digital reward platform. Users can earn virtual coins through daily participation. These coins currently have no real-world monetary value. In the future, some uses for these rewards may be added, but no financial promise is made.</p>
+            <p><strong>5. Updates:</strong> The roadmap and reward systems are subject to change as the project scales to the mainnet phase.</p>
+            <button class="btn" onclick="closeTerms()">I Understand</button>
+        </div>
+    </div>
+
+    <!-- Custom Toast Message -->
+    <div id="success-toast" class="toast-message">Notification Message</div>
+
+    <div class="app-container">
+        
+    
+        
+     <!-- === LOGIN SCREEN === -->
+        <div id="login-screen" class="auth-screen">
+            <h1>NXRA NETWORK</h1>
+            <p class="text-center" style="color: #aaa; margin-bottom: 40px;">Welcome Back</p>
+            
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="text" id="login-user" placeholder="example@mail.com">
+            </div>
+            
+            <div class="input-group">
+                <label>Password</label>
+                <div class="pass-wrapper">
+                    <input type="password" id="login-pass" placeholder="Enter password">
+                    <i class="fas fa-eye toggle-pass" onclick="togglePassVisibility('login-pass', this)"></i>
+                </div>
+            </div>
+            
+            <div class="terms-container">
+                <input type="checkbox" id="login-agree">
+                <label for="login-agree">I agree to the <span class="terms-link" onclick="openTerms(event)">Terms & Conditions</span> and verify that I am not using multiple accounts.</label>
+            </div>
+
+            <button class="btn" onclick="handleLogin()">Log In</button>
+
+            <!-- Balanced Spacing Footer -->
+            <div class="auth-footer">
+                <div class="link" onclick="showScreen('forgot-screen')">Forget Password?</div>
+                
+                <div class="google-btn-container" onclick="handleGoogleLogin()">
+                    <i class="fab fa-google"></i> Continue with Google
+                </div>
+
+                <div class="link" onclick="showScreen('signup-screen')">
+                    New User? <span style="color: var(--primary); font-weight: bold;">Create Account</span>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- === FORGOT PASSWORD SCREEN === -->
+        <div id="forgot-screen" class="auth-screen hidden">
+            <h1>Reset Password</h1>
+            <p class="text-center" style="color: #aaa; margin-bottom: 30px;">Enter your registered email.</p>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="reset-email" placeholder="example@mail.com">
+            </div>
+            <button class="btn" onclick="handlePasswordReset()">Send Reset Link</button>
+            <div class="link text-center" onclick="showScreen('login-screen')">Back to <b>Log In</b></div>
+        </div>
+
+        <!-- === SIGNUP SCREEN === -->
+        <div id="signup-screen" class="auth-screen hidden">
+            <h1>Create Account</h1>
+            <div class="input-group"><label>Full Name</label><input type="text" id="reg-name" placeholder="Your Name"></div>
+            <div class="input-group"><label>Username</label><input type="text" id="reg-username" placeholder="username123"></div>
+            <div class="input-group"><label>Email</label><input type="email" id="reg-email" placeholder="example@mail.com"></div>
+            
+            <div class="input-group">
+                <label>Phone Number</label>
+                <div style="display: flex; gap: 10px;">
+                    <div class="country-selector-trigger" onclick="openCountryModal()">
+                        <span id="selected-cc-flag" style="font-size: 20px;">🌍</span>
+                        <span id="selected-cc-code" style="color: white; font-weight: bold;">Code</span>
+                        <i class="fas fa-chevron-down" style="font-size: 10px; color: #777;"></i>
+                    </div>
+                    <input type="number" id="reg-phone" placeholder="Phone Number" style="flex: 1; padding: 15px; background: var(--dark-card); border: 1px solid var(--accent); border-radius: 10px; color: white; outline: none;">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <div class="pass-wrapper">
+                    <input type="password" id="reg-pass" placeholder="Strong Password">
+                    <i class="fas fa-eye toggle-pass" onclick="togglePassVisibility('reg-pass', this)"></i>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <div class="pass-wrapper">
+                    <input type="password" id="reg-cpass" placeholder="Repeat Password">
+                    <i class="fas fa-eye toggle-pass" onclick="togglePassVisibility('reg-cpass', this)"></i>
+                </div>
+            </div>
+
+            <div class="terms-container">
+                <input type="checkbox" id="reg-agree">
+                <label for="reg-agree">I have read the <span class="terms-link" onclick="openTerms(event)">Terms & Conditions</span> and I agree to follow guidelines.</label>
+            </div>
+
+            <button class="btn" onclick="handleSignup()">Sign Up</button>
+            <div class="link text-center" onclick="showScreen('login-screen')">Already have an account? <b>Log In</b></div>
+            <div style="height: 50px;"></div>
+        </div>
+
+        <!-- === CHANGE PASSWORD SCREEN === -->
+        <div id="change-password-screen" class="auth-screen hidden">
+            <h1>Change Password</h1>
+            <div class="input-group">
+                <label>Old Password</label>
+                <div class="pass-wrapper">
+                    <input type="password" id="cp-old" placeholder="Enter current password">
+                    <i class="fas fa-eye toggle-pass" onclick="togglePassVisibility('cp-old', this)"></i>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>New Password</label>
+                <div class="pass-wrapper">
+                    <input type="password" id="cp-new" placeholder="Enter new password">
+                    <i class="fas fa-eye toggle-pass" onclick="togglePassVisibility('cp-new', this)"></i>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Confirm New Password</label>
+                <div class="pass-wrapper">
+                    <input type="password" id="cp-confirm" placeholder="Confirm new password">
+                    <i class="fas fa-eye toggle-pass" onclick="togglePassVisibility('cp-confirm', this)"></i>
+                </div>
+            </div>
+            <button class="btn" onclick="handleChangePassword()">Update Password</button>
+            <div class="link text-center" onclick="closeChangePassword()">Back to <b>Settings</b></div>
+        </div>
+
+
+        <!-- === LEADERBOARD SCREEN === -->
+        <div id="leaderboard-screen" class="leaderboard-screen hidden">
+            <div class="header" style="display: flex; align-items: center; justify-content: space-between;">
+                <i class="fas fa-arrow-left" onclick="closeLeaderboardScreen()" style="cursor: pointer; padding: 10px;"></i>
+                <span>Leaderboard</span>
+                <div style="width: 20px;"></div>
+            </div>
+
+            <!-- User Status Card -->
+            <div id="lb-user-my-card" style="margin: 15px; padding: 15px; background: linear-gradient(135deg, rgba(108, 99, 255, 0.2), rgba(15, 52, 96, 0.5)); border: 1px solid var(--primary); border-radius: 15px; display: flex; align-items: center; gap: 15px;">
+                <div style="width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: white;">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div style="flex: 1;">
+                    <h4 id="lb-my-name" style="margin: 0; font-size: 15px; color: white;">Your Name</h4>
+                    <div id="lb-my-global-rank" style="font-size: 11px; color: #2ecc71; font-weight: bold; margin-top: 2px;">Global Rank: #--</div>
+                    <div id="lb-my-rank-badge" style="font-size: 11px; font-weight: bold; margin-top: 3px;">BRONZE RANK</div>
+                </div>
+                <div style="text-align: right;">
+                    <div id="lb-my-bal" style="font-size: 16px; font-weight: bold; color: var(--success);">0 NXRA</div>
+                    <small style="color: #777; font-size: 10px;">Your Balance</small>
+                </div>
+            </div>
+
+            <div class="podium-container" id="podium-container">
+                <div class="podium-box rank-2">
+                    <div class="avatar-circle" style="color:#C0C0C0; border-color:#C0C0C0;"><i class="fas fa-user"></i></div>
+                    <span class="user-name" id="p-name-2">...</span>
+                    <span class="user-bal" id="p-bal-2">0</span>
+                    <div style="margin-top:5px; background:var(--silver); color:black; padding:2px 10px; border-radius:10px; font-size:10px; font-weight:bold;">#2</div>
+                </div>
+
+                <div class="podium-box rank-1">
+                    <i class="fas fa-crown crown"></i>
+                    <div class="avatar-circle"><i class="fas fa-user-astronaut"></i></div>
+                    <span class="user-name" id="p-name-1">...</span>
+                    <span class="user-bal" id="p-bal-1">0</span>
+                    <div style="margin-top:5px; background:var(--gold); color:black; padding:2px 10px; border-radius:10px; font-size:10px; font-weight:bold;">#1</div>
+                </div>
+                <div class="podium-box rank-3">
+                    <div class="avatar-circle" style="color:#CD7F32; border-color:#CD7F32;"><i class="fas fa-user"></i></div>
+                    <span class="user-name" id="p-name-3">...</span>
+                    <span class="user-bal" id="p-bal-3">0</span>
+                    <div style="margin-top:5px; background:var(--bronze); color:black; padding:2px 10px; border-radius:10px; font-size:10px; font-weight:bold;">#3</div>
+                </div>
+            </div>
+
+            <div class="rank-menu-container">
+                <div class="rank-btn active" onclick="selectRank(this, 'bronze')">🥉 Bronze</div>
+                <div class="rank-btn" onclick="selectRank(this, 'silver')">🥈 Silver</div>
+                <div class="rank-btn" onclick="selectRank(this, 'gold')">🥇 Gold</div>
+                <div class="rank-btn" onclick="selectRank(this, 'platinum')">🏆 Platinum</div>
+                <div class="rank-btn" onclick="selectRank(this, 'diamond')">💎 Diamond</div>
+                <div class="rank-btn" onclick="selectRank(this, 'master')">🌟 Master</div>
+            </div>
+
+            <div class="lb-list-area" id="lb-list-content">
+                <p style="text-align:center; color:#777; margin-top:20px;">Loading...</p>
+            </div>
+        </div>
+
+        <!-- === PROJECT ROADMAP SCREEN === -->
+        <div id="roadmap-screen" class="leaderboard-screen hidden" style="z-index: 10001; background: var(--dark); position: fixed; inset: 0; overflow-y: auto;">
+            <div class="header" style="display: flex; align-items: center; padding: 15px; background: rgba(22, 33, 62, 0.95); border-bottom: 1px solid var(--accent); position: sticky; top: 0; z-index: 10;">
+                <i class="fas fa-arrow-left" onclick="closeRoadmap()" style="cursor: pointer; font-size: 20px; padding: 5px; color: white;"></i>
+                <span style="flex: 1; text-align: center; font-weight: bold; font-size: 18px; margin-right: 25px; color: white;">Network Roadmap</span>
+            </div>
+
+            <div style="padding: 20px;">
+                <div style="padding: 20px; background-color: var(--dark-card); border-radius: 15px; border: 1px solid var(--accent); box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+                    <h3 style="margin-bottom: 20px; color: var(--gold); text-align: center; text-transform: uppercase; font-weight: bold; letter-spacing: 1px; font-size: 16px;">
+                        🚀 App Road Map
+                    </h3>
+
+                    <div style="display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 2px solid #2a2a40; margin-bottom: 15px;">
+                        <span style="font-weight: 600; color: var(--text-muted); font-size: 13px;">FEATURE</span>
+                        <span style="font-weight: 600; color: var(--text-muted); font-size: 13px;">STATUS</span>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 14px; color: #eee;">KYC Verification</span>
+                            <span style="font-size: 9px; padding: 4px 8px; border-radius: 5px; background: rgba(255, 165, 0, 0.1); color: #FFA500; border: 1px solid #FFA500; font-weight: bold; width: 100px; text-align: center;">COMING SOON</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 14px; color: #eee;">Leaderboard</span>
+                            <span style="font-size: 9px; padding: 4px 8px; border-radius: 5px; background: rgba(46, 204, 113, 0.1); color: var(--success); border: 1px solid var(--success); font-weight: bold; width: 100px; text-align: center;">LIVE / PLANNED</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 14px; color: #eee;">Daily Reward</span>
+                            <span style="font-size: 9px; padding: 4px 8px; border-radius: 5px; background: rgba(46, 204, 113, 0.1); color: var(--success); border: 1px solid var(--success); font-weight: bold; width: 100px; text-align: center;">LIVE / PLANNED</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 14px; color: #eee;">Daily Bonus</span>
+                            <span style="font-size: 9px; padding: 4px 8px; border-radius: 5px; background: rgba(46, 204, 113, 0.1); color: var(--success); border: 1px solid var(--success); font-weight: bold; width: 100px; text-align: center;">LIVE / PLANNED</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 14px; color: #eee;">Daily Tasks</span>
+                            <span style="font-size: 9px; padding: 4px 8px; border-radius: 5px; background: rgba(46, 204, 113, 0.1); color: var(--success); border: 1px solid var(--success); font-weight: bold; width: 100px; text-align: center;">LIVE / PLANNED</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 14px; color: #eee;">Network Bonuses</span>
+                            <span style="font-size: 9px; padding: 4px 8px; border-radius: 5px; background: rgba(46, 204, 113, 0.1); color: var(--success); border: 1px solid var(--success); font-weight: bold; width: 100px; text-align: center;">LIVE / PLANNED</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 14px; color: #eee;">Stake Rewards</span>
+                            <span style="font-size: 9px; padding: 4px 8px; border-radius: 5px; background: rgba(255, 165, 0, 0.1); color: #FFA500; border: 1px solid #FFA500; font-weight: bold; width: 100px; text-align: center;">COMING SOON</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 14px; color: #eee;">Web Browser + Rewards</span>
+                            <span style="font-size: 9px; padding: 4px 8px; border-radius: 5px; background: rgba(255, 165, 0, 0.1); color: #FFA500; border: 1px solid #FFA500; font-weight: bold; width: 100px; text-align: center;">COMING SOON</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; color: #555; font-size: 11px; margin-top: 10px;">Version 1.0.0 - Updated Roadmap</p>
+        </div>
+
+
+<div id="support-screen" class="leaderboard-screen hidden" style="z-index: 10001; background: var(--dark);">
+    <div class="header" style="display: flex; align-items: center; padding: 15px;">
+        <i class="fas fa-arrow-left" onclick="closeSupport()" style="cursor: pointer; font-size: 20px;"></i>
+        <span style="flex: 1; text-align: center; font-weight: bold; font-size: 18px;">Support Center</span>
+    </div>
+
+    <div style="padding: 20px;">
+        <div class="reward-card" onclick="window.open('https://t.me/yourgroup', '_blank')">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <i class="fab fa-telegram" style="font-size: 30px; color: #0088cc;"></i>
+                <div>
+                    <h4 style="color: white; font-size: 14px;">Telegram Support</h4>
+                    <p style="color: #777; font-size: 11px;">Join our community for quick help.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="reward-card" onclick="window.location.href='mailto:support@nxra.com'">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <i class="fas fa-envelope" style="font-size: 30px; color: var(--primary);"></i>
+                <div>
+                    <h4 style="color: white; font-size: 14px;">Email Support</h4>
+                    <p style="color: #777; font-size: 11px;">Send us your query via email.</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h3 style="color: var(--gold); font-size: 16px; margin-bottom: 15px;">Frequently Asked Questions</h3>
+            
+            <div style="background: var(--dark-card); padding: 15px; border-radius: 12px; margin-bottom: 10px; border: 1px solid #333;">
+                <h5 style="color: white; font-size: 13px; margin-bottom: 5px;">How to collect NXRA?</h5>
+                <p style="color: #aaa; font-size: 11px;">Tap the Start Activity button every 12 hours to collect rewards.</p>
+            </div>
+
+            <div style="background: var(--dark-card); padding: 15px; border-radius: 12px; border: 1px solid #333;">
+                <h5 style="color: white; font-size: 13px; margin-bottom: 5px;">When is the Mainnet?</h5>
+                <p style="color: #aaa; font-size: 11px;">Check our Roadmap for latest updates on project milestones.</p>
+            </div>
+        </div>
+
+        <p style="text-align: center; color: #555; font-size: 11px; margin-top: 40px;">App Version 1.0.0 (Build 2025)</p>
+    </div>
+</div>
+
+
+
+        <!-- === DAILY CHECK-IN SCREEN === -->
+        <div id="daily-checkin-screen" class="checkin-screen hidden">
+             <div class="header" style="display: flex; align-items: center; justify-content: space-between;">
+                <i class="fas fa-arrow-left" onclick="closeCheckinScreen()" style="cursor: pointer; padding: 10px;"></i>
+                <span>Daily Check-in</span>
+                <div style="width: 20px;"></div>
+            </div>
+            
+            <div style="padding: 20px; text-align: center;">
+                <h2 style="color: var(--gold); margin-bottom: 5px;">7 Day Challenge</h2>
+                <p style="color: #aaa; font-size: 13px;">Check in every day to increase your streak!</p>
+            </div>
+
+            <div id="daily-checkin-grid" class="checkin-grid"></div>
+
+            <div style="padding: 20px;">
+                <button id="checkin-action-btn" class="btn" onclick="claimDailyBonus()">Check In Now</button>
+            </div>
+       
+            <!-- Event Timer -->
+            <div id="event-timer-container" class="hidden" style="margin-top: 40px; text-align: center;">
+                <div id="countdown-display" style="font-size: 35px; font-weight: bold; font-family: 'monospace'; letter-spacing: 2px; background: linear-gradient(to right, #FFD700, #FF8C00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.3));">
+                    00d 00h 00m 00s
+                </div>
+                <p id="event-display-msg" style="color: var(--success); font-size: 14px; margin-top: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
+                    <!-- Admin Panel message here -->
+                </p>
+            </div>
+
+            <!-- Premium Treasure Chest Section -->
+            <div id="gift-section" class="hidden" style="margin-top: 80px; text-align: center; perspective: 1200px; padding-bottom: 50px;">
+                <h3 id="gift-header" style="color: var(--gold); margin-bottom: 50px; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; font-weight: bold;">✨ OPEN THE GIFT BOX ✨</h3>
+                
+                <div id="treasure-chest" onclick="openLegendaryChest()" style="position: relative; width: 140px; height: 90px; margin: 0 auto; cursor: pointer; transform-style: preserve-3d; transition: transform 0.5s;">
+                    <div id="chest-lid" style="position: absolute; width: 140px; height: 60px; background: linear-gradient(to bottom, #8b4513, #5d2e0a); top: -45px; left: 0; border-radius: 70px 70px 0 0; border: 4px solid #ffd700; transform-origin: bottom; transition: 1s cubic-bezier(0.4, 0, 0.2, 1); z-index: 10; box-shadow: inset 0 10px 20px rgba(0,0,0,0.5);">
+                        <div style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 30px; height: 10px; background: #ffd700; border-radius: 5px;"></div>
+                    </div>
+                    <div style="position: absolute; width: 140px; height: 90px; background: linear-gradient(135deg, #5d2e0a, #8b4513); border: 5px solid #ffd700; border-radius: 5px; box-shadow: 0 15px 30px rgba(0,0,0,0.6); overflow: visible;">
+                        <div style="position: absolute; top: 0; left: 0; width: 20px; height: 100%; background: rgba(255,215,0,0.3); border-right: 1px solid #ffd700;"></div>
+                        <div style="position: absolute; top: 0; right: 0; width: 20px; height: 100%; background: rgba(255,215,0,0.3); border-left: 1px solid #ffd700;"></div>
+                        <div style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 35px; height: 40px; background: #ffd700; border-radius: 5px; z-index: 11; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 10px rgba(0,0,0,0.3);">
+                            <div style="width: 8px; height: 15px; background: #333; border-radius: 10px;"></div>
+                        </div>
+                        <div id="chest-treasures" style="position: absolute; width: 100%; height: 50px; top: -20px; left: 0; display: flex; align-items: center; justify-content: center; font-size: 25px; opacity: 0; transition: 1s; z-index: 5; pointer-events: none;">
+                            💎 💰 🪙 ✨ 💎 💍
+                        </div>
+                    </div>
+                </div>
+
+                <div id="chest-reward-info" class="hidden" style="margin-top: 60px; animation: fadeInUp 0.5s;">
+                    <h2 id="chest-amount-text" style="color: var(--gold); font-size: 32px; font-weight: bold; margin: 0;">+0</h2>
+                    <p style="color: #2ecc71; font-weight: 600; letter-spacing: 1px;">WE WILL BRING MORE GIFTS FOR YOU AGAIN LATER. THANK YOU!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- === Activity DASHBOARD === -->
+        <div id="main-app" class="main-app">
+            
+            <div id="home-tab" class="content-tab">
+                <div class="header">Dashboard</div>
+               
+                <div class="user-header">
+                    <div class="user-info">
+                        <div class="avatar-sm"><i class="fas fa-user"></i></div>
+                        <div>
+                            <small>Welcome back,</small>
+                            <h4 id="header-user-name">Loading...</h4>
+                        </div>
+                    </div>
+                    <div style="font-size: 20px; color: #777;"><i class="fas fa-bell"></i></div>
+                </div>
+
+               
+<div id="notif-bar" class="hidden" style="margin: 0 15px 25px 15px; display: flex; align-items: center; background: rgba(20, 20, 40, 0.6); border: 1.5px solid rgba(108, 99, 255, 0.5); border-radius: 12px; height: 50px; overflow: hidden; box-shadow: 0 0 20px rgba(108, 99, 255, 0.2);">
+    
+    <div style="padding: 0 15px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2;">
+        <i class="fas fa-bullhorn" style="font-size: 22px; color: #00d2ff; filter: drop-shadow(0 0 8px #00d2ff); animation: shakeIcon 2s infinite;"></i>
+    </div>
+
+    <div style="flex: 1; overflow: hidden; position: relative;">
+        <marquee id="notif-text" scrollamount="5" direction="left" style="font-size: 14px; font-weight: 700; height: 100%; line-height: 50px; letter-spacing: 0.5px;">
+            <span class="shiny-gradient-text">Loading premium updates from network...</span>
+        </marquee>
+    </div>
+
+    <div style="padding: 0 15px; opacity: 0.6;">
+        <i class="fas fa-sparkles" style="color: #9d50bb; font-size: 12px;"></i>
+    </div>
+</div>
+
+ <div class="balance-card">
+                  <p>Available NXRA Coins</p>
+<h1 id="card-bal-amount">0.00</h1>
+                    <i class="fas fa-microchip chip-icon"></i>
+                </div>
+
+                <div class="content">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div id="leaderboard-btn" onclick="openLeaderboardScreen()" 
+                             style="background: rgba(108, 99, 255, 0.2); border: 1px solid var(--primary); padding: 5px 15px; border-radius: 20px; font-size: 13px; cursor: pointer; min-width: 80px; text-align: center;">
+                            <i class="fas fa-trophy" style="color: gold; margin-right: 5px;"></i> Leaderboard
+                        </div>
+
+                        <div onclick="openRoadmap()" 
+                             style="background: rgba(108, 99, 255, 0.2); border: 1px solid var(--primary); padding: 5px 15px; border-radius: 20px; font-size: 13px; cursor: pointer; min-width: 80px; text-align: center;">
+                            <i class="fas fa-map-marked-alt" style="color: var(--primary); margin-right: 5px;"></i>
+                            <span style="color: white; font-weight: 500;">Road Map</span>
+                        </div>
+                    </div>
+
+                    <div class="activity-container" style="margin-top: 40px;">
+                        <div class="activity-circle" id="activity-circle"></div>
+                        <div class="timer-box">
+                            <div id="icon-bg-glow" class="icon-wrapper">
+                                <i id="activity-icon" class="fas fa-bolt"></i>
+                            </div>
+                            <h2 id="activity-timer">12:00:00</h2>
+                            <div id="status-badge" class="status-badge-mini">READY</div>
+                        </div>
+                    </div>
+
+   <div class="boost-container">
+    <!-- বাম পাশে বুস্ট -->
+    <button id="boost-action-btn" class="boost-btn" onclick="upgradeLevel()">
+        <i class="fas fa-rocket"></i> BOOST
+    </button>
+
+    <!-- ডান পাশে লেভেল -->
+    <div class="level-display">
+        <span>CURRENT STATUS</span>
+        <b id="user-level-text">LEVEL 1</b>
+    </div>
+</div>
+
+  <button id="start-activity-btn" class="btn" onclick="handleActivityAction()">START ACTIVITY</button>
+                    
+                  <div style="text-align: center; margin-top: 20px; color: #777;">
+     <p id="growth-rate-display">Growth Rate: -- Points/Hour</p>
+    <p>Activity Session: 12 Hours</p>
+</div>
+                </div>
+            </div>
+
+            <!-- Reward Tab -->
+            <div id="reward-tab" class="content-tab hidden">
+                <div class="header">Rewards</div>
+                <div class="content">
+                    <div class="reward-card" onclick="openCheckinScreen()" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--primary);">
+                        <div>
+                            <h3 style="color: var(--gold);"><i class="fas fa-calendar-check" style="margin-right: 8px;"></i> Daily Check-in</h3>
+                            <p style="color: #aaa; font-size: 13px;">Collect daily rewards! Day <span id="current-streak-display">1</span>/7</p>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div id="dynamic-tasks"></div>
+                </div>
+            </div>
+
+            <!-- Referral Tab -->
+            <div id="referral-tab" class="content-tab hidden">
+                <div class="header">Referral</div>
+                <div class="content">
+                    <div class="referral-box" style="text-align: center; border: 1px solid var(--success); background: rgba(46, 204, 113, 0.05);">
+                       <p style="color: #aaa; font-size: 14px;">Unclaimed Bonus (10%)</p>
+                        <h2 id="pending-commission-text" style="color: var(--success); margin: 5px 0;">0 NXRA</h2>
+                        <button id="claim-comm-btn" class="btn" onclick="claimPendingCommission()" style="width: auto; margin-top: 10px; background: var(--success); padding: 10px 30px;">Collect Bonus</button>
+                    </div>
+
+                    <div class="referral-box" style="text-align: center;">
+                        <p>Your Referral Code</p>
+                        <h1 id="my-ref-code" style="color: var(--primary); letter-spacing: 2px; margin: 10px 0;">...</h1>
+                        <p style="font-size: 13px; color: #aaa;">Share this code to unlock a 200 NXRA Coin Bonus! New users get 100 Coins as a welcome gift!</p>
+                        <button class="btn" onclick="copyReferral()" style="width: auto; margin-top: 15px; background: #fff; color: #000;">Copy Code</button>
+                    </div>
+
+                    <div class="reward-card">
+                        <label>Enter Friend's Code</label>
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <input type="text" id="submit-ref-code" placeholder="Code" style="padding: 10px; background: #222; border: 1px solid #444; color: white; border-radius: 5px; width: 100%;">
+                            <button id="add-ref-btn" class="btn" style="width: 80px; margin: 0;" onclick="redeemReferral()">Add</button>
+                        </div>
+                    </div>
+
+                    <h4 style="margin: 20px 0; display: flex; justify-content: space-between; align-items: center;">
+                        My Referrals
+                        <span style="font-size: 14px; color: var(--primary);">Total: <span id="ref-count">0</span></span>
+                    </h4>
+                    
+                    <ul id="referral-list" style="list-style: none;">
+                        <li style="padding: 15px; background: var(--dark-card); border-radius: 8px; margin-bottom: 5px; color: #777; text-align: center;">No referrals yet</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Setting Tab -->
+            <div id="setting-tab" class="content-tab hidden">
+                <div class="header">Settings</div>
+                <div class="content">
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <div style="width: 80px; height: 80px; background: var(--accent); border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 30px;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h2 id="profile-name">User</h2>
+                        <p id="profile-username" style="color: #aaa;">@username</p>
+                    </div>
+
+                   
+<!-- Settings Menu Item (নতুন ডিজাইন) -->
+<div class="setting-item" onclick="openSpecialEvent()">
+    <span>
+        <i class="fas fa-gift" style="margin-right: 10px; color: var(--primary);"></i> Special Event
+    </span>
+    <i class="fas fa-chevron-right"></i>
+</div>
+
+
+ <div class="setting-item">
+                        <span>
+                            <i class="fas fa-coins" style="margin-right: 10px; color: var(--primary);"></i> Stake Rewards
+                        </span>
+                        <span style="background: rgba(255, 165, 0, 0.1); color: orange; border: 1px solid orange; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">
+                            Coming Soon
+                        </span>
+                    </div>
+
+                    <div class="setting-item">
+                        <span><i class="fas fa-shield-alt" style="margin-right: 10px; color: var(--primary);"></i> KYC Status</span>
+                        <span style="background: rgba(255, 165, 0, 0.1); color: orange; border: 1px solid orange; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">
+                            Coming Soon
+                        </span>
+                    </div>
+                    <div class="setting-item" onclick="openChangePassword()"><span><i class="fas fa-lock" style="margin-right: 10px; color: var(--primary);"></i> Change Password</span><i class="fas fa-chevron-right"></i></div>
+                   
+
+                     <div class="setting-item" onclick="openSupport()">
+    <span><i class="fas fa-headset" style="margin-right: 10px; color: var(--primary);"></i> Support</span>
+    <i class="fas fa-chevron-right"></i>
+</div>
+
+
+                    <div class="setting-item" onclick="logout()" style="border: 1px solid var(--danger); cursor: pointer;"><span style="color: var(--danger);"><i class="fas fa-sign-out-alt" style="margin-right: 10px;"></i> Logout</span></div>
+                </div>
+            </div>
+
+
+            <div class="navbar">
+                <div class="nav-item active" onclick="switchTab('home')"><i class="fas fa-home"></i> Home</div>
+                <div class="nav-item" onclick="switchTab('reward')"><i class="fas fa-gift"></i> Reward</div>
+                <div class="nav-item" onclick="switchTab('referral')"><i class="fas fa-users"></i> Referral</div>
+                <div class="nav-item" onclick="switchTab('setting')"><i class="fas fa-cog"></i> Setting</div>
+            </div>
+
+        </div>
+    </div>
+    
+    <div id="country-modal" class="country-modal-overlay hidden">
+        <div class="country-modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3>Select Country</h3>
+                <i class="fas fa-times" onclick="closeCountryModal()" style="cursor: pointer; padding: 10px;"></i>
+            </div>
+            <input type="text" id="country-search" placeholder="Search country or code..." onkeyup="filterCountries()" style="width: 100%; padding: 12px; border-radius: 10px; background: #222; border: 1px solid #444; color: white; margin-bottom: 10px; outline: none;">
+            <div id="country-list" style="overflow-y: auto; flex: 1;"></div>
+        </div>
+    </div>
+
+
+<!-- Special Event Grid Screen -->
+<div id="special-event-screen" class="leaderboard-screen hidden" style="z-index: 10001; background: var(--dark); position: fixed; inset: 0; overflow-y: auto;">
+    <div class="header" style="display: flex; align-items: center; padding: 15px; background: rgba(22, 33, 62, 0.95); border-bottom: 1px solid var(--accent); position: sticky; top: 0; z-index: 10;">
+        <i class="fas fa-arrow-left" onclick="closeSpecialEvent()" style="cursor: pointer; font-size: 20px; color: white;"></i>
+        <span style="flex: 1; text-align: center; font-weight: bold; font-size: 18px; margin-right: 25px;">SPECIAL EVENT GAMES</span>
+    </div>
+
+    <div style="padding: 15px;">
+        <div class="event-grid">
+            <!-- Card 1: Lucky Spin (Active) -->
+            <div class="event-card active" onclick="openSpinGame()">
+                <span class="card-label">DAILY: 5 FREE</span>
+                <i class="fas fa-dharmachakra"></i>
+                <span class="card-title">LUCKY SPIN</span>
+                <span class="card-play">PLAY NOW</span>
+            </div>
+
+         <!-- Card 2: Catch the Ball (Active) -->
+<div class="event-card active" onclick="openBallGame()">
+    <span class="card-label">DAILY: 10 FREE</span>
+    <i class="fas fa-basket-shopping" style="color: #FFD700;"></i>
+    <span class="card-title">BALL CATCH</span>
+    <span class="card-play">PLAY NOW</span>
+</div>
+
+
+ <div class="event-card"><i class="fas fa-lock"></i><span class="card-locked-text">GAME 3</span></div>
+            <div class="event-card"><i class="fas fa-lock"></i><span class="card-locked-text">GAME 4</span></div>
+            <div class="event-card"><i class="fas fa-lock"></i><span class="card-locked-text">GAME 5</span></div>
+            <div class="event-card"><i class="fas fa-lock"></i><span class="card-locked-text">GAME 6</span></div>
+            <div class="event-card"><i class="fas fa-lock"></i><span class="card-locked-text">GAME 7</span></div>
+            <div class="event-card"><i class="fas fa-lock"></i><span class="card-locked-text">GAME 8</span></div>
+            <div class="event-card"><i class="fas fa-lock"></i><span class="card-locked-text">GAME 9</span></div>
+            <div class="event-card"><i class="fas fa-lock"></i><span class="card-locked-text">GAME 10</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- Lucky Spin Game Screen (Card 1 এর জন্য দ্বিতীয় স্ক্রিন) -->
+<div id="lucky-spin-screen" class="leaderboard-screen hidden" style="z-index: 10002; background: #0f172a; position: fixed; inset: 0;">
+    <div class="header" style="display: flex; align-items: center; padding: 15px;">
+        <i class="fas fa-arrow-left" onclick="closeSpinGame()" style="cursor: pointer; font-size: 20px; color: white;"></i>
+        <span style="flex: 1; text-align: center; font-weight: bold; font-size: 18px; margin-right: 25px;">LUCKY SPIN GAME</span>
+    </div>
+    
+    <div style="padding: 20px; text-align: center;">
+        <h2 style="color: var(--gold); margin-top: 50px;">Spin & Win NXRA</h2>
+        <p style="color: #aaa;">The game logic will be added here...</p>
+        
+     
+        <div style="width: 200px; height: 200px; border: 5px solid var(--gold); border-radius: 50%; margin: 50px auto; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-dharmachakra" style="font-size: 80px; color: var(--gold);"></i>
+        </div>
+        
+        <button class="btn" style="width: 200px; background: var(--gold); color: black;">SPIN NOW</button>
+    </div>
+</div>
+
+
+<!-- Lucky Spin Game Screen -->
+<div id="lucky-spin-game-screen" class="leaderboard-screen hidden" style="z-index: 10002; background: var(--dark); position: fixed; inset: 0; overflow-y: auto;">
+    <div class="header" style="display: flex; align-items: center; padding: 15px; background: rgba(22, 33, 62, 0.95); border-bottom: 1px solid var(--accent); position: sticky; top: 0;">
+        <i class="fas fa-arrow-left" onclick="closeSpinGame()" style="cursor: pointer; font-size: 20px; color: white;"></i>
+        <span style="flex: 1; text-align: center; font-weight: bold; font-size: 18px; margin-right: 25px;">LUCKY SPIN</span>
+    </div>
+
+  
+    <div style="margin: 20px 15px; background: rgba(108, 99, 255, 0.1); padding: 15px; border-radius: 15px; border: 1px solid var(--primary); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <p style="color: #aaa; font-size: 11px; margin: 0;">Your Total Balance</p>
+            <h3 id="spin-total-bal" style="color: white; margin: 0;">0.00 NXRA</h3>
+        </div>
+        <i class="fas fa-wallet" style="color: var(--primary); font-size: 20px;"></i>
+    </div>
+
+    <div style="text-align: center; padding: 10px;">
+        <h2 style="color: var(--gold); margin-bottom: 5px;">Spin & Win!</h2>
+        <p style="color: #777; font-size: 13px;">Try your luck to get up to 50 Nxra</p>
+
+        <!-- স্পিন চাকা -->
+        <div class="wheel-wrapper">
+            <div class="pointer"></div>
+            <div id="main-wheel" class="wheel-canvas">
+              
+                <canvas id="spinCanvas" width="280" height="280"></canvas>
+            </div>
+            <div class="wheel-center">NXRA</div>
+        </div>
+
+        <!-- তথ্য এবং বাটন -->
+        <div style="margin-top: 20px; width: 100%; padding: 0 20px;">
+            <div style="background: #16213e; padding: 12px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #333;">
+                <span style="color: #eee; font-size: 14px;">Daily Remaining Spins: <b id="rem-spins-text" style="color: var(--gold);">5</b></span>
+            </div>
+          <!-- START SPIN NOW বাটন -->
+<button id="spin-start-btn" class="btn" onclick="startSpinning()" style="background: linear-gradient(135deg, #6C63FF, #3b30ff); font-weight: bold; letter-spacing: 1px; margin-bottom: 10px !important;">
+    START SPIN NOW
+</button>
+
+<button id="buy-spin-btn" class="btn" onclick="openBuySpinScreen()" style="background: var(--success); box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3); margin-top: 0 !important; margin-bottom: 20px !important; font-weight: bold; letter-spacing: 1px;">
+    BUY SPIN
+</button>
+        </div>
+    </div>
+</div>
+
+<!-- PURCHASE SPINS SCREEN -->
+<div id="buy-spin-screen" class="leaderboard-screen hidden" style="z-index: 10003; background: var(--dark); position: fixed; inset: 0; overflow-y: auto;">
+    <div class="header" style="display: flex; align-items: center; padding: 15px; background: rgba(22, 33, 62, 0.95); border-bottom: 1px solid var(--accent);">
+        <!-- history.back() added for smooth back button navigation -->
+        <i class="fas fa-arrow-left" onclick="history.back()" style="cursor: pointer; font-size: 20px; color: white;"></i>
+        <span style="flex: 1; text-align: center; font-weight: bold; font-size: 18px; margin-right: 25px;">PURCHASE SPINS</span>
+    </div>
+
+    <div style="padding: 20px;">
+        <div class="reward-card" style="text-align: center; border: 1px solid var(--success); background: rgba(46, 204, 113, 0.05); margin-bottom: 25px;">
+            <h4 style="color: white; margin-bottom: 5px;">Extra Spins Pack</h4>
+            <p id="display-spin-price" style="color: var(--success); font-weight: bold; font-size: 14px;">Price: 10 NXRA / Spin</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+            <div class="input-group" style="margin-bottom: 10px;">
+                <label style="color: #aaa; font-size: 13px;">How many spins?</label>
+                <div style="position: relative; display: flex; align-items: center;">
+                    <input type="number" id="buy-spin-amount" placeholder="Enter amount" oninput="calculateSpinCost()" style="width: 100%; padding: 16px; background: var(--dark-card); border: 1px solid var(--accent); border-radius: 12px; color: white; font-size: 16px;">
+                    <i class="fas fa-dharmachakra" style="position: absolute; right: 15px; color: #555;"></i>
+                </div>
+            </div>
+
+            <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 12px; border: 1px solid #333; text-align: center;">
+                <p style="color: #777; font-size: 12px; margin-bottom: 5px; text-transform: uppercase;">Total Cost</p>
+                <h2 id="total-spin-cost" style="color: var(--success); margin: 0; font-weight: bold;">0</h2>
+                <small style="color: #555;">NXRA Coins</small>
+            </div>
+        </div>
+
+        <button class="btn" onclick="handleBuySpins()" style="background: var(--success); margin-top: 30px; font-weight: bold; box-shadow: 0 5px 20px rgba(46, 204, 113, 0.3);">
+            CONFIRM & BUY
+        </button>
+    </div>
+</div>
+
+<!-- BALL CATCH GAME SCREEN -->
+<div id="ball-catch-game-screen" class="leaderboard-screen hidden" style="z-index: 10005; background: #000; position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden;">
+    
+    <!-- Background Layer -->
+    <div id="game-bg-layer" class="bg-home"></div>
+
+    <!-- Header (Transparent Style) -->
+    <div class="header game-header-transparent" style="z-index: 100;">
+        <i class="fas fa-arrow-left" onclick="closeBallGame()" style="cursor: pointer; font-size: 20px; color: white;"></i>
+        <span style="flex: 1; text-align: center; font-weight: bold; font-size: 18px; margin-right: 25px; color: white;">BALL CATCH MISSION</span>
+    </div>
+
+    <!-- Points Balance Card (Modern Design) -->
+    <div class="modern-points-card" style="z-index: 10;">
+        <div>
+            <span style="font-size: 10px; color: #aaa; text-transform: uppercase; letter-spacing: 1px;">Points Wallet</span>
+            <h2 id="game-reward-total" style="color: var(--gold); margin: 0; font-size: 24px;">0</h2>
+        </div>
+        <div style="background: rgba(108, 99, 255, 0.2); width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-star" style="color: var(--gold); font-size: 20px;"></i>
+        </div>
+    </div>
+
+    <!-- Gameplay Statistics -->
+    <div style="display: flex; justify-content: space-around; padding: 5px 15px; z-index: 10;">
+        <div class="stat-pill"><small style="color: #777; display: block; font-size: 9px;">TIME</small><span id="game-timer" style="color: #fff; font-weight: bold;">01:00</span></div>
+        <div class="stat-pill"><small style="color: #777; display: block; font-size: 9px;">SCORE</small><span id="game-score" style="color: var(--gold); font-weight: bold;">0</span></div>
+        <div class="stat-pill"><small style="color: #777; display: block; font-size: 9px;">PLAYS</small><span id="game-plays-left" style="color: #2ecc71; font-weight: bold;">0</span></div>
+    </div>
+
+    <!-- Game Interaction Area -->
+    <div id="game-area" style="flex: 1; position: relative; width: 100%;">
+        <canvas id="gameCanvas" style="position: relative; z-index: 20;"></canvas>
+        
+        <!-- START & CLAIM OVERLAY -->
+        <div id="game-overlay" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px;">
+            
+            <!-- Start View (Filled Placeholder) -->
+            <div id="start-view" style="background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(15px); padding: 35px; border-radius: 30px; border: 1.5px solid var(--primary); text-align: center; width: 100%; max-width: 320px;">
+                <i class="fas fa-gamepad" style="font-size: 60px; color: var(--primary); margin-bottom: 20px;"></i>
+                <h2 style="color: white; margin-bottom: 10px;">Ready Mission?</h2>
+                <p style="color: #aaa; font-size: 13px; margin-bottom: 30px;">Catch items to win points.<br>Avoid fire balls!</p>
+                <button class="btn" onclick="startBallGame()" style="width: 100%; margin: 0;">START MISSION</button>
+            </div>
+            
+            <!-- Result View (Filled Placeholder) -->
+            <div id="claim-view" class="hidden" style="background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(15px); padding: 35px; border-radius: 30px; border: 1.5px solid var(--success); text-align: center; width: 100%; max-width: 320px;">
+                <h2 style="color: var(--success); margin-bottom: 5px;">TIME'S UP!</h2>
+                <p style="color: #777; font-size: 11px;">EARNED POINTS</p>
+                <h1 id="final-result-text" style="color: white; margin: 15px 0; font-size: 45px;">0</h1>
+                <button id="claim-btn" class="btn" onclick="claimGamePoints()" style="background: var(--success); margin: 0; width: 100%;">CLAIM NOW</button>
+            </div>
+        </div>
+
+        <!-- MISSION CONTROL POPUP (Properly placed outside overlays) -->
+        <div id="game-control-popup" class="hidden" style="position: absolute; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 500; padding: 20px;">
+            <div style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); width: 100%; max-width: 300px; border-radius: 30px; border: 2px solid var(--primary); padding: 30px; text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.5);">
+                
+                <div style="background: rgba(108, 99, 255, 0.1); width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; border: 1px solid var(--primary);">
+                    <i class="fas fa-gamepad" style="font-size: 30px; color: var(--primary);"></i>
+                </div>
+
+                <h3 style="color: white; margin-bottom: 5px; font-size: 20px;">Mission Control</h3>
+                <p style="color: #777; font-size: 12px; margin-bottom: 25px;">Select an action to proceed</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <button class="btn" onclick="resumeMission()" style="margin: 0; background: var(--primary); height: 50px; font-size: 14px;">RESUME MISSION</button>
+                    <button class="btn" onclick="restartMission()" style="margin: 0; background: #334155; height: 50px; font-size: 14px;">RESET MISSION</button>
+                    <button class="btn" onclick="quitToHome()" style="margin: 0; background: var(--danger); height: 50px; font-size: 14px;">EXIT TO HOME</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- === FIREBASE SDK & LOGIC === -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, updatePassword, GoogleAuthProvider, signInWithRedirect, getRedirectResult, sendEmailVerification} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs, orderBy, limit, increment, arrayUnion, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    
+    import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app-check.js";
+
+import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging.js";
+
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyDnsn8x4znK7LStPqiG4fuBFY_kw4ESBQQ",
+        authDomain: "nxra-coin.firebaseapp.com",
+        databaseURL: "https://nxra-coin-default-rtdb.firebaseio.com",
+        projectId: "nxra-coin",
+        storageBucket: "nxra-coin.firebasestorage.app",
+        messagingSenderId: "714294981644",
+        appId: "1:714294981644:web:65eb7f8d3d08a81ab76a29",
+        measurementId: "G-SMC703VKHJ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+// Initialize Messaging
+const messaging = getMessaging(app);
+
+// Function to setup Notifications and get FCM Token
+async function setupNotifications() {
+    if (!('serviceWorker' in navigator)) return;
+
+    try {
+        const registration = await navigator.serviceWorker.register('firebase-messaging-sw.js');
+        console.log('Service Worker registered with scope:', registration.scope);
+
+        // Get FCM Token
+        const token = await getToken(messaging, { 
+            serviceWorkerRegistration: registration,
+            vapidKey: 'BCc3hN5GztbZPs-V7dHq-K_-SHI7DCqTxeKpRu8xa-OdmSzrVNTdwiCMuPPn2WGBOl02qxzBdx1aMn890FHcIWI' // আপনার নিজের VAPID Key এখানে বসান
+        });
+
+        if (token) {
+            console.log('FCM Token generated:', token);
+            // Save token to User's Firestore document
+            if (userDocRef) {
+                await updateDoc(userDocRef, { fcmToken: token });
+            }
+        }
+    } catch (err) {
+        console.log('Notification setup error:', err);
+    }
+}
+
+// Handle messages when app is in foreground (open)
+onMessage(messaging, (payload) => {
+    if (payload.notification) {
+        sendPushNotification(payload.notification.title, payload.notification.body);
+    }
+});
+
+    let splashHidden = false;
+
+    // 1. Function to hide the splash screen
+    window.hideSplash = function() {
+        const splash = document.getElementById('custom-splash');
+        if (splash && splash.style.display !== 'none') {
+            splash.style.opacity = '0'; 
+            setTimeout(() => {
+                splash.style.display = 'none'; 
+            }, 550);
+        }
+    };
+
+    // Safety timer: Hide splash after 10 seconds if internet is slow
+    setTimeout(window.hideSplash, 10000);
+
+    // 2. Safety timer for splash screen
+    setTimeout(hideSplash, 10000);
+
+    // 3. Set a longer safety timer (50 seconds)
+    setTimeout(hideSplash, 50000); 
+
+    // 4. Device ID Setup
+    let deviceId = localStorage.getItem('nxra_device_id');
+    if(!deviceId) {
+        deviceId = 'DEV-' + Math.random().toString(36).substr(2, 9) + Date.now();
+        localStorage.setItem('nxra_device_id', deviceId);
+    }
+
+    // 5. Configuration Object
+    let remoteConfig = {
+        activityReward: 2000,
+        dailyNormal: 1000,
+        dailySpecial: 50000
+    };
+
+ // নতুন এবং কার্যকরী সাউন্ড লিঙ্ক
+const spinSound = new Audio('https://www.fesliyanstudios.com/play-mp3/6510'); // চাকা ঘোরার সাউন্ড
+const winSound = new Audio('https://www.fesliyanstudios.com/play-mp3/4387'); 
+// সাউন্ডগুলো প্রি-লোড করে রাখা যাতে সাথে সাথে বাজে
+spinSound.load();
+winSound.load();
+spinSound.loop = true;
+spinSound.volume = 0.5; // সাউন্ড ভলিউম ৫০%
+
+
+ // Load rewards set from the Admin Panel
+    async function fetchRemoteSettings() {
+    try {
+        // 1. Load activity reward
+        const mDoc = await getDoc(doc(db, "settings", "activity"));
+        if (mDoc.exists()) {
+            remoteConfig.activityReward = Number(mDoc.data().reward) || 2000;
+        }
+
+        // 2. Load Lucky Spin settings
+        const spinDoc = await getDoc(doc(db, "settings", "lucky_spin"));
+        if (spinDoc.exists()) {
+            const sData = spinDoc.data();
+            remoteConfig.dailySpinLimit = Number(sData.dailyLimit) || 5;
+            remoteConfig.spinPrice = Number(sData.spinPrice) || 10;
+        } else {
+            remoteConfig.dailySpinLimit = 5;
+            remoteConfig.spinPrice = 10;
+        }
+
+        // 3. Load 16 layer reward list
+        const rewardDoc = await getDoc(doc(db, "settings", "spin_rewards"));
+        if (rewardDoc.exists()) {
+            window.spinRewards = rewardDoc.data().values; 
+        } else {
+            window.spinRewards = [100, 5, 20, 50, 1, 15, 80, 10, 60, 2, 40, 25, 90, 3, 70, 30];
+        }
+
+        // 4. Load 7-day bonus
+        const dDoc = await getDoc(doc(db, "settings", "daily_bonus"));
+        if (dDoc.exists()) {
+            const dData = dDoc.data();
+            for(let i = 1; i <= 7; i++) {
+                remoteConfig['d' + i] = Number(dData['d' + i]) || 0;
+            }
+        }
+
+        // 5. Load notification
+        const nDoc = await getDoc(doc(db, "settings", "notification"));
+        const notifBar = document.getElementById('notif-bar');
+        const notifText = document.getElementById('notif-text');
+        if (nDoc.exists() && nDoc.data().message.trim() !== "") {
+            if(notifBar) notifBar.classList.remove('hidden');
+            if(notifText) notifText.innerHTML = `<span class="shiny-gradient-text">${nDoc.data().message}</span>`;
+        } else {
+            if(notifBar) notifBar.classList.add('hidden');
+        }
+
+        // 6. Other settings (Ranks, Gift, Event)
+        const rDoc = await getDoc(doc(db, "settings", "ranks"));
+        if (rDoc.exists()) {
+            const rData = rDoc.data();
+            rankRanges.silver.min = Number(rData.silver);
+            rankRanges.gold.min = Number(rData.gold);
+            rankRanges.platinum.min = Number(rData.platinum);
+            rankRanges.diamond.min = Number(rData.diamond);
+            rankRanges.master.min = Number(rData.master);
+        }
+
+        const refDoc = await getDoc(doc(db, "settings", "referral"));
+        if (refDoc.exists()) {
+            remoteConfig.inviterReward = Number(refDoc.data().inviterReward) || 10000;
+            remoteConfig.inviteeReward = Number(refDoc.data().inviteeReward) || 5000;
+        }
+
+        const gDoc = await getDoc(doc(db, "settings", "special_gift"));
+        if (gDoc.exists()) {
+            const gData = gDoc.data();
+            remoteConfig.giftStatus = gData.status;
+            remoteConfig.giftMin = gData.min;
+            remoteConfig.giftMax = gData.max;
+            remoteConfig.giftPool = gData.pool;
+        }
+
+        const eventDoc = await getDoc(doc(db, "settings", "event_timer"));
+        if (eventDoc.exists()) {
+            const eData = eventDoc.data();
+            remoteConfig.eventStatus = eData.status;
+            remoteConfig.eventDate = eData.targetDate;
+            remoteConfig.eventMsg = eData.message;
+        }
+
+        const lbDoc = await getDoc(doc(db, "settings", "leaderboard"));
+        if (lbDoc.exists()) {
+            remoteConfig.leaderboardStatus = lbDoc.data().status;
+        }
+
+// 7. Load Boost & Level Config
+        const boostDoc = await getDoc(doc(db, "settings", "boost_config"));
+        if (boostDoc.exists()) {
+            remoteConfig.boostLevels = boostDoc.data();
+        } else {
+            // Default fallback if not set in admin
+            remoteConfig.boostLevels = {
+                level_1: { cost: 0, reward: 2000 }
+            };
+        }
+
+
+
+
+
+    } catch (e) { 
+        console.error("Remote Config Load Error:", e); 
+    }
+}
+
+   
+
+function listenForAdminUpdates() {
+    // Listener for General Notifications
+    onSnapshot(doc(db, "settings", "notification"), (snapshot) => {
+        if (snapshot.exists()) {
+            const msg = snapshot.data().message;
+            if (msg && msg !== localStorage.getItem('last_notif')) {
+                sendPushNotification("New Update 📢", msg);
+                localStorage.setItem('last_notif', msg); 
+            }
+        }
+    });
+
+    // Listener for Event Status
+    onSnapshot(doc(db, "settings", "event_timer"), (snapshot) => {
+        if (snapshot.exists()) {
+            const data = snapshot.data();
+            if (data.status === 'on' && data.message !== localStorage.getItem('last_event')) {
+                sendPushNotification("Event Started 🔥", data.message);
+                localStorage.setItem('last_event', data.message);
+            }
+        }
+    });
+}
+
+
+
+
+ // Fetch tasks defined in Admin Panel
+    async function fetchAdminTasks() {
+        const container = document.getElementById('reward-tab').querySelector('.content');
+        const staticCard = container.firstElementChild;
+        container.innerHTML = "";
+        container.appendChild(staticCard);
+
+        try {
+            const q = query(collection(db, "global_tasks"));
+            const snap = await getDocs(q);
+            snap.forEach(dSnap => {
+                const task = dSnap.data();
+                const tid = dSnap.id;
+                
+                // Check if task is already completed by current user
+                const isFinished = currentUser.completedTasks && currentUser.completedTasks.includes(tid);
+
+                if (!isFinished) {
+                    container.insertAdjacentHTML('beforeend', `
+                        <div class="reward-card" style="display: flex; justify-content: space-between; align-items: center;">
+                            <div><h4><i class="${task.icon}"></i> ${task.title}</h4><small>+${task.reward} NXRA</small></div>
+                            <button id="task-${tid}" class="btn" style="width:auto; padding:8px 20px; margin:0;" onclick="handleTaskStart('${tid}', '${task.link}', ${task.reward})">Start</button>
+                        </div>
+                    `);
+                }
+            });
+        } catch (e) { console.error("Tasks load error", e); }
+    }
+
+    const NXRA_DEBUG_TOKEN = "8D2C12C6-7D7B-4227-8CDA-71BE3433FFD2";
+    self.FIREBASE_APPCHECK_DEBUG_TOKEN = '8D2C12C6-7D7B-4227-8CDA-71BE3433FFD2';
+
+    alert("Your Debug Token is:\n\n" + NXRA_DEBUG_TOKEN + "\n\nCopy and save it in Firebase Console -> App Check -> Manage Debug Tokens.");
+
+    const appCheck = initializeAppCheck(app, {
+        provider: new ReCaptchaV3Provider('6LdPpzEsAAAAADE4NijrtkQzZPJ2iu83Z0LLKCc5'),
+        isTokenAutoRefreshEnabled: true
+    });
+
+    // Handle Google Redirect Result
+    getRedirectResult(auth).then(async (result) => {
+        if (result && result.user) {
+            const user = result.user;
+            const userRef = doc(db, "users", user.uid);
+            const docSnap = await getDoc(userRef);
+
+            if (!docSnap.exists()) {
+                const userData = {
+                    uid: user.uid,
+                    name: user.displayName || "Google User",
+                    username: user.email.split('@')[0] + Math.floor(Math.random()*100),
+                    email: user.email,
+                    phone: "", balance: 0, sessionEndTime: 0,
+                    myRefCode: 'NXRA' + Math.floor(1000 + Math.random()*9000),
+                    referrals: [], redeemedRef: false, lastBonusDate: 0, streak: 1,
+                    lastActive: Date.now(), pendingCommission: 0, inviterUid: null
+                };
+                await setDoc(userRef, userData);
+            }
+            showToast("Logged in with Google!");
+        }
+    }).catch((error) => {
+        if(error.code !== 'auth/popup-closed-by-user') console.error("Google Error:", error);
+    });
+
+    // Custom Toast Notification Logic
+    window.showToast = (message, type = "success") => {
+        const toast = document.getElementById('success-toast');
+        toast.innerText = message;
+        
+        // Color update: red for error, green for success
+        if (type === "error") {
+            toast.style.color = "#e74c3c"; 
+        } else {
+            toast.style.color = "#2ecc71";
+        }
+        
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 10000); 
+    };
+
+    window.openTerms = (e) => {
+        if(e) e.stopPropagation();
+        document.getElementById('terms-modal').style.display = 'flex';
+    };
+    window.closeTerms = () => {
+        document.getElementById('terms-modal').style.display = 'none';
+    };
+
+    const allCountries = [
+        {n:"Afghanistan",c:"+93",f:"🇦🇫"},{n:"Albania",c:"+355",f:"🇦🇱"},{n:"Algeria",c:"+213",f:"🇩🇿"},
+        {n:"Argentina",c:"+54",f:"🇦🇷"},{n:"Australia",c:"+61",f:"🇦🇺"},{n:"Austria",c:"+43",f:"🇦🇹"},
+        {n:"Bahrain",c:"+973",f:"🇧🇭"},{n:"Bangladesh",c:"+880",f:"🇧🇩"},{n:"Belarus",c:"+375",f:"🇧🇾"},
+        {n:"Belgium",c:"+32",f:"🇧🇪"},{n:"Bhutan",c:"+975",f:"🇧🇹"},{n:"Bolivia",c:"+591",f:"🇧🇴"},
+        {n:"Brazil",c:"+55",f:"🇧🇷"},{n:"Bulgaria",c:"+359",f:"🇧🇬"},{n:"Cambodia",c:"+855",f:"🇰🇭"},
+        {n:"Canada",c:"+1",f:"🇨🇦"},{n:"China",c:"+86",f:"🇨🇳"},{n:"Colombia",c:"+57",f:"🇨🇴"},
+        {n:"Croatia",c:"+385",f:"🇭🇷"},{n:"Cuba",c:"+53",f:"🇨🇺"},{n:"Cyprus",c:"+357",f:"🇨🇾"},
+        {n:"Czech Republic",c:"+420",f:"🇨🇿"},{n:"Denmark",c:"+45",f:"🇩🇰"},{n:"Egypt",c:"+20",f:"🇪🇬"},
+        {n:"Estonia",c:"+372",f:"🇪🇪"},{n:"Ethiopia",c:"+251",f:"🇪🇹"},{n:"Finland",c:"+358",f:"🇫🇮"},
+        {n:"France",c:"+33",f:"🇫🇷"},{n:"Germany",c:"+49",f:"🇩🇪"},{n:"Ghana",c:"+233",f:"🇬🇭"},
+        {n:"Greece",c:"+30",f:"🇬🇷"},{n:"Hong Kong",c:"+852",f:"🇭🇰"},{n:"Hungary",c:"+36",f:"🇭🇺"},
+        {n:"Iceland",c:"+354",f:"🇮🇸"},{n:"India",c:"+91",f:"🇮🇳"},{n:"Indonesia",c:"+62",f:"🇮🇩"},
+        {n:"Iran",c:"+98",f:"🇮🇷"},{n:"Iraq",c:"+964",f:"🇮🇶"},{n:"Ireland",c:"+353",f:"🇮🇪"},
+        {n:"Israel",c:"+972",f:"🇮🇱"},{n:"Italy",c:"+39",f:"🇮🇹"},{n:"Japan",c:"+81",f:"🇯🇵"},
+        {n:"Jordan",c:"+962",f:"🇯🇴"},{n:"Kazakhstan",c:"+7",f:"🇰🇿"},{n:"Kenya",c:"+254",f:"🇰🇪"},
+        {n:"Kuwait",c:"+965",f:"🇰🇼"},{n:"Lebanon",c:"+961",f:"🇱🇧"},{n:"Libya",c:"+218",f:"🇱🇾"},
+        {n:"Malaysia",c:"+60",f:"🇲🇾"},{n:"Maldives",c:"+960",f:"🇲🇻"},{n:"Mexico",c:"+52",f:"🇲🇽"},
+        {n:"Morocco",c:"+212",f:"🇲🇦"},{n:"Myanmar",c:"+95",f:"🇲🇲"},{n:"Nepal",c:"+977",f:"🇳🇵"},
+        {n:"Netherlands",c:"+31",f:"🇳🇱"},{n:"New Zealand",c:"+64",f:"🇳🇿"},{n:"Nigeria",c:"+234",f:"🇳🇬"},
+        {n:"North Korea",c:"+850",f:"🇰🇵"},{n:"Norway",c:"+47",f:"🇳🇴"},{n:"Oman",c:"+968",f:"🇴🇲"},
+        {n:"Pakistan",c:"+92",f:"🇵🇰"},{n:"Palestine",c:"+970",f:"🇵🇸"},{n:"Philippines",c:"+63",f:"🇵🇭"},
+        {n:"Poland",c:"+48",f:"🇵🇱"},{n:"Portugal",c:"+351",f:"🇵🇹"},{n:"Qatar",c:"+974",f:"🇶🇦"},
+        {n:"Romania",c:"+40",f:"🇷🇴"},{n:"Russia",c:"+7",f:"🇷🇺"},{n:"Saudi Arabia",c:"+966",f:"🇸🇦"},
+        {n:"Singapore",c:"+65",f:"🇸🇬"},{n:"South Africa",c:"+27",f:"🇿🇦"},{n:"South Korea",c:"+82",f:"🇰🇷"},
+        {n:"Spain",c:"+34",f:"🇪🇸"},{n:"Sri Lanka",c:"+94",f:"🇱🇰"},{n:"Sudan",c:"+249",f:"🇸🇩"},
+        {n:"Sweden",c:"+46",f:"🇸🇪"},{n:"Switzerland",c:"+41",f:"🇨🇭"},{n:"Syria",c:"+963",f:"🇸🇾"},
+        {n:"Taiwan",c:"+886",f:"🇹🇼"},{n:"Thailand",c:"+66",f:"🇹🇭"},{n:"Turkey",c:"+90",f:"🇹🇷"},
+        {n:"Ukraine",c:"+380",f:"🇺🇦"},{n:"UAE",c:"+971",f:"🇦🇪"},{n:"UK",c:"+44",f:"🇬🇧"},
+        {n:"USA",c:"+1",f:"🇺🇸"},{n:"Vietnam",c:"+84",f:"🇻🇳"},{n:"Yemen",c:"+967",f:"🇾🇪"}
+    ];
+
+    window.openCountryModal = () => {
+        document.getElementById('country-modal').classList.remove('hidden');
+        renderCountries(allCountries);
+    };
+    
+    window.closeCountryModal = () => {
+        document.getElementById('country-modal').classList.add('hidden');
+    };
+
+    window.renderCountries = (list) => {
+        const container = document.getElementById('country-list');
+        container.innerHTML = "";
+        list.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'country-item';
+            div.innerHTML = `<span class="country-flag">${item.f}</span><span class="country-name">${item.n}</span><span class="country-code">${item.c}</span>`;
+            div.onclick = () => selectCountry(item);
+            container.appendChild(div);
+        });
+    };
+
+    window.filterCountries = () => {
+        const query = document.getElementById('country-search').value.toLowerCase();
+        const filtered = allCountries.filter(x => x.n.toLowerCase().includes(query) || x.c.includes(query));
+        renderCountries(filtered);
+    };
+
+    window.selectCountry = (item) => {
+        document.getElementById('selected-cc-flag').innerText = item.f;
+        document.getElementById('selected-cc-code').innerText = item.c;
+        document.getElementById('reg-cc').value = item.c;
+        closeCountryModal();
+    };
+
+    window.onload = () => {
+        const def = allCountries.find(c => c.c === '+880') || allCountries[0];
+        selectCountry(def);
+    };
+
+    let currentUser = null;
+    let activityInterval = null;
+    let heartbeatInterval = null;
+    let userDocRef = null;
+    let allUsersCache = [];
+    let taskInterval = null;
+
+    let rankRanges = {
+        'bronze':   { min: 0, max: 49999 },
+        'silver':   { min: 50000, max: 99999 },
+        'gold':     { min: 100000, max: 499999 },
+        'platinum': { min: 500000, max: 999999 },
+        'diamond':  { min: 1000000, max: 4999999 },
+        'master':   { min: 5000000, max: 999999999999 }
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+        if (user && user.emailVerified) {
+            userDocRef = doc(db, "users", user.uid);
+            await fetchUserData();
+            startHeartbeat(); 
+        } else {
+            if(heartbeatInterval) clearInterval(heartbeatInterval);
+            if(taskInterval) clearInterval(taskInterval);
+            hideSplash();
+            document.getElementById('main-app').style.display = 'none';
+            showScreen('login-screen');
+            setTimeout(hideSplash, 50000);
+        }
+    });
+
+    window.handleGoogleLogin = () => {
+        const isAgreed = document.getElementById('login-agree').checked;
+        if(!isAgreed) return showToast("Please check the 'I agree' box.");
+        const provider = new GoogleAuthProvider();
+        signInWithRedirect(auth, provider);
+    };
+
+    async function payReferralCommission(amount) {
+        if (!auth.currentUser) return;
+        try {
+            const userRef = doc(db, "users", auth.currentUser.uid);
+            const docSnap = await getDoc(userRef);
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                const inviterId = data.inviterUid;
+                if (inviterId) {
+                    const commission = Math.floor(Number(amount) * 0.1);
+                    if (commission > 0) {
+                        const inviterRef = doc(db, "users", inviterId);
+                        await updateDoc(inviterRef, { 
+                            pendingCommission: increment(commission) 
+                        });
+                    }
+                }
+            }
+        } catch (e) { console.log("Commission system silent error"); }
+    }
+
+    window.claimPendingCommission = async () => {
+        if (!currentUser.pendingCommission || currentUser.pendingCommission <= 0) return showToast("No commission to claim.");
+        const amount = currentUser.pendingCommission;
+        const btn = document.getElementById('claim-comm-btn');
+        btn.innerText = "Claiming..."; btn.disabled = true;
+        try {
+            await saveData({ balance: currentUser.balance + amount, pendingCommission: 0 });
+            showToast(`Successfully claimed ${amount.toLocaleString()} NXRA!`);
+        } catch (e) { showToast("Failed to claim."); } finally { btn.innerText = "Claim Commission"; btn.disabled = false; }
+    };
+
+    window.openLeaderboardScreen = async () => {
+        if (remoteConfig.leaderboardStatus !== 'on') {
+            return showToast("Leaderboard maintenance in progress!", "error");
+        }
+        window.history.pushState({ screen: 'leaderboard' }, ""); 
+        document.getElementById('main-app').style.display = 'none';
+        document.getElementById('leaderboard-screen').classList.remove('hidden');
+        window.scrollTo(0,0);
+        
+        const q = query(collection(db, "users"), orderBy("balance", "desc"));
+        const snapshot = await getDocs(q);
+        const allSortedUsers = snapshot.docs.map(d => d.data());
+        const myIndex = allSortedUsers.findIndex(u => u.uid === currentUser.uid);
+        const myGlobalRank = myIndex !== -1 ? myIndex + 1 : "--";
+
+        let currentBalance = currentUser.balance || 0;
+        let rankText = "BRONZE RANK";
+        let rankColor = "#CD7F32"; 
+
+        if (currentBalance >= 250000) { rankText = "MASTER RANK"; rankColor = "#bd00ff"; }
+        else if (currentBalance >= 100000) { rankText = "GOLD RANK"; rankColor = "#FFD700"; }
+        else if (currentBalance >= 50000) { rankText = "SILVER RANK"; rankColor = "#C0C0C0"; }
+
+        document.getElementById('lb-my-name').innerText = currentUser.name;
+        document.getElementById('lb-my-bal').innerText = currentBalance.toLocaleString() + " NXRA";
+        document.getElementById('lb-my-global-rank').innerText = "Global Rank: #" + myGlobalRank;
+        
+        const badge = document.getElementById('lb-my-rank-badge');
+        badge.innerText = rankText;
+        badge.style.color = rankColor;
+
+        const firstRankBtn = document.querySelector('.rank-menu-container .rank-btn');
+        await fetchAndFilterData('bronze', firstRankBtn);
+    };
+
+    async function fetchAndFilterData(rankName, activeBtn) {
+        document.querySelectorAll('.rank-btn').forEach(b => b.classList.remove('active'));
+        if(activeBtn) activeBtn.classList.add('active');
+        const listContainer = document.getElementById('lb-list-content');
+        listContainer.innerHTML = '<p style="text-align:center; color:#777; margin-top:20px;">Loading data...</p>';
+        updatePodiumUI([], rankName);
+        
+        try {
+            const q = query(collection(db, "users"), orderBy("balance", "desc"), limit(500));
+            const snapshot = await getDocs(q);
+            allUsersCache = snapshot.docs.map(d => d.data());
+            const range = rankRanges[rankName];
+            const filteredUsers = allUsersCache.filter(u => u.balance >= range.min && u.balance <= range.max);
+            
+            updatePodiumUI(filteredUsers.slice(0, 3), rankName);
+            
+            if(filteredUsers.length > 0) {
+                listContainer.innerHTML = "";
+                filteredUsers.forEach((u, index) => {
+                    let displayName = u.username ? `@${u.username}` : (u.name || "User");
+                    let badge = "";
+                    if (index === 0) badge = "👑 "; 
+                    else if (index === 1) badge = "🥈 "; 
+                    else if (index === 2) badge = "🥉 "; 
+                    else badge = `<span style="color:#777; width:30px; display:inline-block; font-size:12px; font-weight:bold;">#${index+1}</span> `;
+
+                    let highlightStyle = (currentUser && currentUser.uid === u.uid) ? "border: 1px solid var(--primary); background: rgba(108, 99, 255, 0.1);" : "";
+                    
+                    listContainer.innerHTML += `
+                        <div class="lb-user-row" style="${highlightStyle}">
+                            <div style="display:flex; align-items:center;">
+                                <div style="font-weight:600; color: white; font-size:14px;">${badge}${displayName}</div>
+                            </div>
+                            <div style="color:var(--success); font-size:13px; font-weight:bold;">${u.balance.toLocaleString()}</div>
+                        </div>`;
+                });
+            } else { 
+                listContainer.innerHTML = '<p style="text-align:center; color:#555; margin-top:20px;">No users found.</p>'; 
+            }
+        } catch (error) { 
+            listContainer.innerHTML = '<p style="text-align:center; color:red;">Failed to load.</p>'; 
+        }
+    }
+
+    function updatePodiumUI(top3, rankName) {
+        const defaults = { name: '...', balance: 0 };
+        const u1 = top3[0] || defaults; const u2 = top3[1] || defaults; const u3 = top3[2] || defaults;
+        document.getElementById('p-name-1').innerText = u1.name !== '...' ? (u1.username || u1.name).slice(0, 10) : '...';
+        document.getElementById('p-bal-1').innerText = formatBal(u1.balance || 0);
+        document.getElementById('p-name-2').innerText = u2.name !== '...' ? (u2.username || u2.name).slice(0, 10) : '...';
+        document.getElementById('p-bal-2').innerText = formatBal(u2.balance || 0);
+        document.getElementById('p-name-3').innerText = u3.name !== '...' ? (u3.username || u3.name).slice(0, 10) : '...';
+        document.getElementById('p-bal-3').innerText = formatBal(u3.balance || 0);
+    }
+
+    function formatBal(num) {
+        num = Number(num);
+        if(num >= 1000000000) return (num/1000000000).toFixed(1) + 'B';
+        if(num >= 1000000) return (num/1000000).toFixed(1) + 'M';
+        if(num >= 1000) return (num/1000).toFixed(1) + 'k';
+        return num.toLocaleString();
+    }
+
+    window.toggleBalanceDisplay = (event) => {
+        if(event) event.stopPropagation();
+        const label = document.getElementById('bal-label');
+        const amount = document.getElementById('bal-amount');
+        amount.style.display = 'inline';
+        label.style.display = 'none';
+    };
+
+    document.addEventListener('click', () => {
+        const label = document.getElementById('bal-label');
+        const amount = document.getElementById('bal-amount');
+        if(amount && label) {
+            amount.style.display = 'none';
+            label.style.display = 'inline';
+        }
+    });
+
+    function startHeartbeat() {
+        updateDoc(userDocRef, { lastActive: Date.now() });
+        if(heartbeatInterval) clearInterval(heartbeatInterval);
+        heartbeatInterval = setInterval(() => { if(currentUser) updateDoc(userDocRef, { lastActive: Date.now() }); }, 60000);
+    }
+
+    async function fetchUserData() {
+    try {
+        const docSnap = await getDoc(userDocRef);
+        if (docSnap.exists()) { 
+            let data = docSnap.data();
+
+            if (data.balance === undefined || data.balance === null || isNaN(data.balance)) {
+                data.balance = 0; 
+            } else {
+                data.balance = Number(data.balance);
+            }
+
+            currentUser = data; 
+
+            if(document.getElementById('main-app').style.display !== 'block') {
+                await loadMainApp(); 
+            } else {
+                updateUI(); 
+                hideSplash();
+            }
+        }
+    } catch (error) {
+        console.log("Fetch Error:", error);
+        hideSplash();
+    }
+}
+
+    window.showScreen = (screenId) => {
+    window.scrollTo(0,0);
+    
+  
+    if (screenId === 'forgot-screen' || screenId === 'signup-screen') {
+        window.history.pushState({ screen: screenId }, "");
+    }
+    
+    document.querySelectorAll('.auth-screen').forEach(el => el.classList.add('hidden'));
+    const target = document.getElementById(screenId);
+    if (target) {
+        target.classList.remove('hidden');
+    }
+};
+
+    window.handleSignup = async () => {
+        const name = document.getElementById('reg-name').value;
+        const username = document.getElementById('reg-username').value;
+        const email = document.getElementById('reg-email').value;
+        const pass = document.getElementById('reg-pass').value;
+        const btn = document.querySelector('#signup-screen .btn');
+
+        if(!name || !username || !email || !pass) return showToast("Please fill all fields!", "error");
+
+        btn.innerText = "Processing..."; 
+        btn.disabled = true;
+
+        try {
+            const cred = await createUserWithEmailAndPassword(auth, email, pass);
+            await sendEmailVerification(cred.user);
+            await setDoc(doc(db, "users", cred.user.uid), {
+                uid: cred.user.uid, 
+                name: name, 
+                username: username, 
+                email: email, 
+                balance: 0, 
+                streak: 1, 
+                sessionEndTime: 0, 
+                myRefCode: "NXRA" + Math.floor(1000 + Math.random() * 9000),
+                referrals: [], 
+                lastBonusDate: 0, 
+                lastActive: Date.now(),
+                isBanned: false,
+                redeemedRef: false,
+                inviterUid: null
+            });
+
+            btn.innerText = "Success! Redirecting...";
+            showToast("Please check your email Inbox and Spam folder.", "error");
+
+            setTimeout(async () => {
+                await signOut(auth);
+                btn.innerText = "Sign Up"; 
+                btn.disabled = false;
+                showScreen('login-screen');
+            }, 10000);
+
+        } catch (error) { 
+            alert(error.message); 
+            btn.innerText = "Sign Up"; 
+            btn.disabled = false; 
+        }
+    };
+
+    window.handleLogin = async () => {
+        const email = document.getElementById('login-user').value.trim();
+        const pass = document.getElementById('login-pass').value;
+        const isAgreed = document.getElementById('login-agree').checked;
+
+        if (!email || !pass) return showToast("Enter email and password!", "error");
+        if (!isAgreed) return showToast("Please agree to the Terms!", "error");
+
+        const splash = document.getElementById('custom-splash');
+        if (splash) {
+            splash.style.display = 'flex';
+            splash.style.opacity = '1';
+        }
+
+        try { 
+            const userCredential = await signInWithEmailAndPassword(auth, email, pass); 
+            const user = userCredential.user;
+
+            if (!user.emailVerified) {
+                alert("Email not verified!");
+                await signOut(auth);
+                hideSplash();
+                return;
+            }
+            
+            userDocRef = doc(db, "users", user.uid);
+            await fetchUserData(); 
+
+        } catch (error) { 
+            hideSplash(); 
+            showToast("Login failed!", "error"); 
+        }
+    };
+
+    window.handlePasswordReset = async () => {
+        const email = document.getElementById('reset-email').value;
+        if (!email) return showToast("Please enter email.");
+        try { await sendPasswordResetEmail(auth, email); showToast("Reset link sent to your email!"); showScreen('login-screen'); } catch (error) { showToast(error.message); }
+    };
+
+    window.openChangePassword = () => {
+        window.history.pushState({ screen: 'changepass' }, "");
+        document.getElementById('main-app').style.display = 'none';
+        document.getElementById('change-password-screen').classList.remove('hidden');
+    };
+
+    window.closeChangePassword = () => {
+        document.getElementById('change-password-screen').classList.add('hidden');
+        document.getElementById('main-app').style.display = 'block';
+    };
+
+    window.handleChangePassword = async () => {
+        const oldPass = document.getElementById('cp-old').value;
+        const newPass = document.getElementById('cp-new').value;
+        const confirmPass = document.getElementById('cp-confirm').value;
+
+        if(!oldPass || !newPass || !confirmPass) return showToast("Please fill all fields");
+        if(newPass !== confirmPass) return showToast("New passwords do not match");
+        
+        const user = auth.currentUser;
+        const credential = EmailAuthProvider.credential(user.email, oldPass);
+
+        try {
+            await reauthenticateWithCredential(user, credential);
+            await updatePassword(user, newPass);
+            showToast("Password updated successfully!");
+            closeChangePassword();
+        } catch(e) { showToast("Error: " + e.message); }
+    };
+
+    window.logout = async () => {
+        if(confirm("Do you want to logout?")) {
+            try {
+                clearInterval(activityInterval); 
+                clearInterval(heartbeatInterval);
+                await signOut(auth);
+                currentUser = null;
+                document.querySelectorAll('.content-tab').forEach(el => el.classList.add('hidden'));
+                document.getElementById('home-tab').classList.remove('hidden');
+                document.getElementById('main-app').style.display = 'none';
+                showScreen('login-screen');
+                showToast("Logged out successfully");
+            } catch (e) {
+                location.reload(); 
+            }
+        }
+    };
+
+  
+async function requestNotificationPermission() {
+    if (!("Notification" in window)) return;
+    if (Notification.permission !== "granted") {
+        await Notification.requestPermission();
+    }
+}
+
+function sendPushNotification(title, message) {
+    if (Notification.permission === "granted") {
+        const options = {
+            body: message,
+            icon: 'nxra.png',
+            badge: 'nxra.png',
+            vibrate: [200, 100, 200]
+        };
+        new Notification(title, options);
+    } else {
+        showToast(message);
+    }
+}
+
+
+  async function loadMainApp() {
+        try {
+            if (currentUser.isBanned === true) {
+                alert("ACCESS DENIED!");
+                await signOut(auth);
+                location.reload();
+                return;
+            }
+
+            await Promise.all([
+                fetchRemoteSettings(),
+                fetchAdminTasks()
+            ]);
+
+            document.getElementById('main-app').style.display = 'block';
+            document.querySelectorAll('.auth-screen').forEach(el => el.classList.add('hidden'));
+            
+            updateUI(); 
+            checkActivityStatus();
+            startTaskMonitor();
+            window.checkGiftVisibility(); 
+            window.startEventCountdown();
+            switchTab('home'); 
+            hideSplash();
+
+requestNotificationPermission();
+listenForAdminUpdates();
+setupNotifications();
+
+        } catch (error) {
+            console.error("App Loading Error:", error);
+            hideSplash();
+        }
+    }
+
+    async function saveData(d) { 
+    if(!userDocRef) return;
+  
+    if (d.balance !== undefined) {
+        let safeBal = Number(d.balance);
+        if (isNaN(safeBal) || safeBal < 0) {
+            console.error("Prevented saving invalid balance:", d.balance);
+            d.balance = 0; 
+        } else {
+            d.balance = safeBal;
+        }
+    }
+
+    try {
+        await updateDoc(userDocRef, d); 
+        Object.assign(currentUser, d); 
+        updateUI(); 
+        console.log("Data auto-updated safely!");
+    } catch(e) {
+        console.error("Save Error:", e);
+    }
+}
+
+    function updateUI() {
+    if(!currentUser) return;
+
+    // --- Incident Detection Logic ---
+    const rawBalance = currentUser.balance;
+    const uid = currentUser.uid;
+    const lastKnown = localStorage.getItem(`last_bal_${uid}`);
+
+    if (rawBalance === undefined || rawBalance === null || isNaN(rawBalance)) {
+        if (typeof reportIncident === "function") reportIncident("NaN_ERROR", rawBalance);
+    } else if (rawBalance === 0) {
+        if (lastKnown && Number(lastKnown) > 0) {
+            if (typeof reportIncident === "function") reportIncident("ZERO_DETECTION", 0);
+        }
+    } else {
+        localStorage.setItem(`last_bal_${uid}`, rawBalance);
+    }
+    // --------------------------------
+
+    const formattedBal = Number(rawBalance || 0).toLocaleString() + " NXRA";
+
+    const headerName = document.getElementById('header-user-name');
+    if(headerName) headerName.innerText = currentUser.name;
+
+    const cardBal = document.getElementById('card-bal-amount');
+    if(cardBal) cardBal.innerText = formattedBal;
+
+    const oldBal = document.getElementById('bal-amount');
+    if(oldBal) oldBal.innerText = formattedBal;
+
+    const profName = document.getElementById('profile-name');
+    if(profName) profName.innerText = currentUser.name;
+
+    const profUser = document.getElementById('profile-username');
+    if(profUser) profUser.innerText = "@" + currentUser.username;
+
+    const refCode = document.getElementById('my-ref-code');
+    if(refCode) refCode.innerText = currentUser.myRefCode;
+
+    const refCodeNew = document.getElementById('my-ref-code-new');
+    if(refCodeNew) refCodeNew.innerText = currentUser.myRefCode;
+
+    const streakDisp = document.getElementById('current-streak-display');
+    if(streakDisp) streakDisp.innerText = currentUser.streak;
+
+    const commText = document.getElementById('pending-commission-text');
+    if(commText) commText.innerText = (currentUser.pendingCommission || 0).toLocaleString() + " NXRA";
+
+    const totalRefEarned = document.getElementById('total-ref-earned');
+    if(totalRefEarned) totalRefEarned.innerText = (currentUser.pendingCommission || 0).toLocaleString();
+
+    const list = document.getElementById('referral-list');
+    const refCountSpan = document.getElementById('ref-count');
+    const refCountVal = document.getElementById('ref-count-val');
+    
+    if(refCountSpan) refCountSpan.innerText = currentUser.referrals ? currentUser.referrals.length : 0;
+    if(refCountVal) refCountVal.innerText = currentUser.referrals ? currentUser.referrals.length : 0;
+updateLevelUI();
+    if(list) {
+        if(currentUser.referrals && currentUser.referrals.length > 0) {
+            list.innerHTML = "";
+            currentUser.referrals.forEach(ref => {
+                const liId = `ref-${ref.uid}`;
+                list.innerHTML += `<li id="${liId}" style="padding:15px; background:var(--dark-card); margin-bottom:5px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; flex-direction:column;">
+                        <span style="color:white; font-weight:600;">@${ref.username}</span>
+                        <span class="status-badge" style="background:#333; color:#aaa; width:fit-content; margin-left:0; margin-top:4px;">Checking...</span>
+                    </div>
+                    <span style="color:#2ecc71;">+10,000</span>
+                </li>`;
+                checkReferralStatus(ref.uid, liId);
+            });
+        } else { 
+            list.innerHTML = `<li style="padding: 15px; background: var(--dark-card); border-radius: 8px; margin-bottom: 5px; color: #777; text-align: center;">No referrals yet</li>`; 
+        }
+    }
+
+    if (typeof renderModernRefList === "function") {
+        renderModernRefList();
+    }
+}
+
+    async function checkReferralStatus(uid, elementId) {
+        try {
+            const refDoc = await getDoc(doc(db, "users", uid));
+            if(refDoc.exists()) {
+                const data = refDoc.data();
+                const isOnline = (Date.now() - (data.lastActive || 0)) < 14400000; 
+                const badge = document.getElementById(elementId)?.querySelector('.status-badge');
+                if(badge) { badge.innerText = isOnline ? "Online" : "Offline"; badge.className = isOnline ? "status-badge status-online" : "status-badge status-offline"; }
+            }
+        } catch(e) {}
+    }
+
+    window.switchTab = (tabName) => {
+        window.scrollTo(0,0);
+        document.querySelectorAll('.content-tab').forEach(el => el.classList.add('hidden'));
+        document.getElementById(tabName + '-tab').classList.remove('hidden');
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        const map = {'home':0, 'reward':1, 'referral':2, 'setting':3};
+        document.querySelectorAll('.nav-item')[map[tabName]].classList.add('active');
+    };
+
+    window.handleActivityAction = () => {
+        const btn = document.getElementById('start-activity-btn');
+        if(btn.innerText.includes("COLLECT")) claimActivityReward(); else startActivity();
+    };
+
+    window.startActivity = () => {
+        const now = Date.now();
+        if (currentUser.sessionEndTime > now) return;
+        saveData({ sessionEndTime: now + (12 * 60 * 60 * 1000) });
+        checkActivityStatus();
+  
+window.rewardNotified = false;
+
+  };
+
+    window.claimActivityReward = () => {
+        let currentLevel = currentUser.level || 1;
+        let levelData = remoteConfig.boostLevels['level_' + currentLevel];
+        
+        // Use reward from admin panel, if not available use default activityReward
+        const reward = levelData ? Number(levelData.reward) : Number(remoteConfig.activityReward);
+
+        saveData({ balance: Number(currentUser.balance) + reward, sessionEndTime: 0 });
+        payReferralCommission(reward);
+        showToast(`${reward} NXRA Collected!`);
+  window.rewardNotified = false;
+
+  };
+
+    function checkActivityStatus() {
+        if(activityInterval) clearInterval(activityInterval);
+        activityInterval = setInterval(() => {
+            if(!currentUser) return;
+            const now = Date.now(); 
+            const btn = document.getElementById('start-activity-btn');
+            const circle = document.getElementById('activity-circle'); 
+            const timer = document.getElementById('activity-timer');
+            const icon = document.getElementById('activity-icon');
+            const iconBg = document.getElementById('icon-bg-glow');
+            const badge = document.getElementById('status-badge');
+
+            if (currentUser.sessionEndTime > now) {
+                const diff = currentUser.sessionEndTime - now;
+                btn.disabled = true; 
+                btn.innerText = "ACTIVITY RUNNING..."; 
+                btn.classList.add('btn-running'); 
+                btn.classList.remove('btn-claim');
+                circle.classList.add('active');
+                if(icon) icon.className = "fas fa-rocket fa-spin"; 
+                if(iconBg) iconBg.classList.add('running-glow');
+                if(badge) {
+                    badge.innerText = "ACTIVE";
+                    badge.style.color = "#2ecc71";
+                }
+                const h = Math.floor(diff/3600000); 
+                const m = Math.floor((diff%3600000)/60000); 
+                const s = Math.floor((diff%60000)/1000);
+                timer.innerText = `${h}h ${m}m ${s}s`;
+            } 
+            else if (currentUser.sessionEndTime > 0) {
+
+
+// Inside checkActivityStatus function, under the collection logic:
+if (!window.rewardNotified && currentUser.sessionEndTime > 0 && Date.now() >= currentUser.sessionEndTime) {
+    sendPushNotification("Reward Ready! 💰", "Your session is complete. Collect your NXRA coins now!");
+    window.rewardNotified = true; 
+}
+
+
+
+                btn.disabled = false; 
+                btn.innerText = `COLLECT ${remoteConfig.activityReward} NXRA`; 
+                btn.classList.add('btn-claim'); 
+                btn.classList.remove('btn-running'); 
+                circle.classList.remove('active'); 
+                if(icon) icon.className = "fas fa-coins"; 
+                if(iconBg) iconBg.classList.remove('running-glow');
+                if(badge) {
+                    badge.innerText = "COMPLETED";
+                    badge.style.color = "var(--gold)";
+                }
+                timer.innerText = "00:00:00";
+            } 
+            else {
+                btn.disabled = false; 
+                btn.innerText = "START ACTIVITY"; 
+                btn.classList.remove('btn-claim'); 
+                btn.classList.remove('btn-running'); 
+                circle.classList.remove('active'); 
+                if(icon) icon.className = "fas fa-bolt"; 
+                if(iconBg) iconBg.classList.remove('running-glow');
+                if(badge) {
+                    badge.innerText = "READY";
+                    badge.style.color = "#aaa";
+                }
+                timer.innerText = "12:00:00";
+            }
+        }, 1000);
+    }
+
+    window.openCheckinScreen = () => {
+        document.getElementById('main-app').style.display = 'none';
+        document.getElementById('daily-checkin-screen').classList.remove('hidden');
+        renderDailyGrid();
+        const last = new Date(currentUser.lastBonusDate || 0);
+        const btn = document.getElementById('checkin-action-btn');
+        if(new Date().toDateString() === last.toDateString()) { btn.innerText = "Come back tomorrow"; btn.disabled = true; }
+        else { btn.innerText = "Check In Now"; btn.disabled = false; }
+        window.checkGiftVisibility();
+        window.history.pushState({ screen: 'checkin' }, "");
+    };
+
+    window.closeCheckinScreen = () => {
+        document.getElementById('daily-checkin-screen').classList.add('hidden');
+        document.getElementById('main-app').style.display = 'block';
+    };
+
+    window.renderDailyGrid = () => {
+        const grid = document.getElementById('daily-checkin-grid'); 
+        if(!grid) return;
+        grid.innerHTML = "";
+        const streak = Number(currentUser.streak) || 1;
+        for(let i = 1; i <= 7; i++) {
+            let cls = i < streak ? "completed" : (i === streak ? "active" : "locked");
+            let rewardAmount = remoteConfig['d' + i] || 0;
+            grid.innerHTML += `
+                <div class="checkin-box ${cls}">
+                    <h4>Day ${i}</h4>
+                    <i class="fas fa-coins" style="color:${i === 7 ? 'gold' : '#777'}"></i>
+                    <span>+${rewardAmount.toLocaleString()}</span>
+                </div>`;
+        }
+    };
+
+    window.claimDailyBonus = () => {
+        if (!currentUser) return;
+        const now = new Date();
+        const last = new Date(currentUser.lastBonusDate || 0);
+        if (now.toDateString() === last.toDateString()) {
+            return showToast("Already claimed today!");
+        }
+        let streak = Number(currentUser.streak) || 1;
+        const yesterday = new Date();
+        yesterday.setDate(now.getDate() - 1);
+        if (currentUser.lastBonusDate !== 0 && last.toDateString() !== yesterday.toDateString()) {
+            streak = 1;
+        }
+        let reward = Number(remoteConfig['d' + streak]) || 0;
+        const currentBal = Number(currentUser.balance) || 0;
+        const newBal = currentBal + reward;
+        try {
+            saveData({ 
+                balance: newBal, 
+                lastBonusDate: now.getTime(), 
+                streak: (streak === 7 ? 1 : streak + 1) 
+            });
+            payReferralCommission(reward);
+            showToast(`Success: +${reward.toLocaleString()} NXRA Claimed!`);
+            openCheckinScreen(); 
+        } catch (e) {
+            alert("Claim Error: " + e.message);
+        }
+    };
+
+    window.handleTaskStart = (tid, url, amt) => {
+        if(!localStorage.getItem(`${tid}_${currentUser.uid}_start`)) {
+            localStorage.setItem(`${tid}_${currentUser.uid}_start`, Date.now());
+            localStorage.setItem(`${tid}_${currentUser.uid}_reward`, amt);
+            window.open(url, '_blank');
+        }
+    };
+
+    window.handleTaskClaim = (tid) => {
+        const amt = parseInt(localStorage.getItem(`${tid}_${currentUser.uid}_reward`)) || 100;
+        saveData({ balance: currentUser.balance + amt }); 
+        payReferralCommission(amt);
+        localStorage.setItem(`${tid}_${currentUser.uid}_completed`, 'true');
+        showToast(`+${amt} Claimed Successfully!`);
+        localStorage.removeItem(`${tid}_${currentUser.uid}_start`);
+    };
+
+
+
+function startTaskMonitor() {
+    if(taskInterval) clearInterval(taskInterval);
+    taskInterval = setInterval(() => {
+        document.querySelectorAll('[id^="task-"]').forEach(btn => {
+            const tid = btn.id.split('-')[1];
+            const start = localStorage.getItem(`${tid}_${currentUser.uid}_start`);
+            
+            if (currentUser.completedTasks && currentUser.completedTasks.includes(tid)) {
+                const card = btn.closest('.reward-card');
+                if(card) card.remove();
+                return;
+            }
+
+            if(start) {
+                const rem = 5 - Math.floor((Date.now() - parseInt(start))/1000);
+                if(rem > 0) { 
+                    btn.disabled = true; 
+                    btn.innerText = `Wait ${rem}s`; 
+                } else { 
+                    btn.disabled = false; 
+                    btn.innerText = "CLAIM"; 
+                    btn.classList.add('btn-claim'); 
+                    
+                    btn.onclick = async () => {
+                        const taskReward = Number(localStorage.getItem(`${tid}_${currentUser.uid}_reward`));
+                        const currentBal = Number(currentUser.balance);
+                        
+                        try {
+                            btn.disabled = true;
+                            btn.innerText = "Processing...";
+
+                            // Database Update
+                            await updateDoc(userDocRef, {
+                                balance: increment(taskReward),
+                                completedTasks: arrayUnion(tid)
+                            });
+
+                            // Local Memory Update
+                            currentUser.balance = currentBal + taskReward;
+                            if(!currentUser.completedTasks) currentUser.completedTasks = [];
+                            currentUser.completedTasks.push(tid);
+
+                            // Send Commission
+                            await payReferralCommission(taskReward);
+                            
+                            localStorage.removeItem(`${tid}_${currentUser.uid}_start`);
+                            localStorage.removeItem(`${tid}_${currentUser.uid}_reward`);
+                            
+                            showToast(`+${taskReward} NXRA Claimed!`); 
+                            
+                            // *** No reload here, list updates only ***
+                            updateUI();
+                            fetchAdminTasks(); 
+                            
+                        } catch (e) {
+                            alert("Claim failed: " + e.message);
+                        }
+                    };
+                }
+            }
+        });
+    }, 1000);
+}
+
+window.copyReferral = () => { 
+    if(currentUser && currentUser.myRefCode) {
+        navigator.clipboard.writeText(currentUser.myRefCode); 
+        showToast("Referral code copied to clipboard!"); 
+    }
+};
+
+window.redeemReferral = async () => {
+    if(currentUser.redeemedRef) return showToast("You have already redeemed a code!");
+    const code = document.getElementById('submit-ref-code').value.trim();
+    if(!code || code === currentUser.myRefCode) return showToast("Invalid referral code.");
+    
+    const btn = document.getElementById('add-ref-btn'); 
+    btn.innerText = "..."; btn.disabled = true;
+
+    try {
+        // 1. Finding the inviter
+        const q = query(collection(db, "users"), where("myRefCode", "==", code), limit(1));
+        const snap = await getDocs(q);
+        
+        if(snap.empty) { 
+            showToast("Referral code not found!"); 
+            btn.innerText = "Add"; btn.disabled = false; 
+            return; 
+        }
+
+        const inviterDoc = snap.docs[0];
+        const inviterUid = inviterDoc.id;
+        const inviterData = inviterDoc.data();
+
+        // 2. Getting values from Admin Panel
+        const inviterAmt = remoteConfig.inviterReward || 10000; 
+        const inviteeAmt = remoteConfig.inviteeReward || 5000;
+
+        // 3. Updating inviter data
+        const newRefs = inviterData.referrals || [];
+        newRefs.push({ uid: currentUser.uid, username: currentUser.username, date: Date.now() });
+
+        await updateDoc(doc(db, "users", inviterUid), {
+            balance: increment(inviterAmt),
+            referrals: newRefs
+        });
+
+        // 4. Updating own data
+        await updateDoc(userDocRef, { 
+            balance: increment(inviteeAmt), 
+            redeemedRef: true, 
+            inviterUid: inviterUid 
+        });
+
+        // 5. Updating memory and UI
+        currentUser.inviterUid = inviterUid;
+        currentUser.balance = (Number(currentUser.balance) || 0) + inviteeAmt;
+        currentUser.redeemedRef = true;
+        updateUI();
+
+        showToast(`Success! You got ${inviteeAmt} and your friend got ${inviterAmt} NXRA.`);
+        
+        btn.innerText = "Added";
+        btn.disabled = true;
+
+    } catch (e) { 
+        console.error("Referral Error:", e);
+        showToast("Referral Error: " + e.message, "error"); 
+        btn.innerText = "Add"; btn.disabled = false; 
+    }
+};
+
+window.checkGiftVisibility = () => {
+    const giftSection = document.getElementById('gift-section');
+    const lid = document.getElementById('chest-lid');
+    const treasures = document.getElementById('chest-treasures');
+    const rewardInfo = document.getElementById('chest-reward-info');
+    const header = document.getElementById('gift-header');
+    
+    // Defaults to 'off' if no data
+    const status = String(remoteConfig.giftStatus || "off").toLowerCase();
+    const today = new Date().toDateString();
+
+    // Only show if status is 'on' from admin
+    if (status === 'on') {
+        giftSection.classList.remove('hidden');
+
+        // Check if user claimed today
+        if (currentUser.lastGiftClaimed === today) {
+            lid.classList.add('lid-open');
+            treasures.classList.add('treasures-reveal');
+            rewardInfo.classList.remove('hidden');
+            header.innerText = "✨ WE WILL BRING MORE GIFTS SOON. THANK YOU! ✨";
+        } else {
+            lid.classList.remove('lid-open');
+            treasures.classList.remove('treasures-reveal');
+            rewardInfo.classList.add('hidden');
+            header.innerText = "✨ OPEN THE GIFT BOX ✨";
+        }
+    } else {
+        // Hide if admin turned off
+        giftSection.classList.add('hidden');
+    }
+};
+
+window.openLegendaryChest = async () => {
+    const today = new Date().toDateString();
+    
+    // 1. Check pool balance
+    const pool = Number(remoteConfig.giftPool) || 0;
+    if (pool <= 0) {
+        return showToast("The treasure chest is empty!", "error");
+    }
+
+    if (currentUser.lastGiftClaimed === today) {
+        return showToast("Already opened! Come back tomorrow.", "error");
+    }
+
+    const lid = document.getElementById('chest-lid');
+    const treasures = document.getElementById('chest-treasures');
+    const rewardInfo = document.getElementById('chest-reward-info');
+    const amountText = document.getElementById('chest-amount-text');
+    const header = document.getElementById('gift-header');
+
+    // 2. Random reward
+    const min = Number(remoteConfig.giftMin) || 10;
+    const max = Number(remoteConfig.giftMax) || 100;
+    let reward = Math.floor(Math.random() * (max - min + 1)) + min;
+    if (reward > pool) reward = pool;
+
+    // 3. Open lid
+    lid.classList.add('lid-open');
+    
+    setTimeout(async () => {
+        treasures.classList.add('treasures-reveal');
+        amountText.innerText = `+${reward.toLocaleString()} NXRA`;
+        rewardInfo.classList.remove('hidden');
+        header.innerText = "🎁 GIFT CLAIMED SUCCESSFULLY! 🎁";
+
+        try {
+            // Database Update
+            const giftRef = doc(db, "settings", "special_gift");
+            await updateDoc(giftRef, { pool: increment(-reward) }); 
+            
+            await saveData({
+                balance: (Number(currentUser.balance) || 0) + reward,
+                lastGiftClaimed: today
+            });
+            showToast(`💎 Awesome! You found ${reward} NXRA!`);
+        } catch(e) { console.log(e); }
+    }, 400);
+};
+
+// Toggle Password Visibility
+window.togglePassVisibility = (inputId, iconEl) => {
+    const input = document.getElementById(inputId);
+    if (input.type === "password") {
+        input.type = "text";
+        iconEl.classList.replace("fa-eye", "fa-eye-slash");
+    } else {
+        input.type = "password";
+        iconEl.classList.replace("fa-eye-slash", "fa-eye");
+    }
+};
+
+let countdownInterval;
+
+window.startEventCountdown = () => {
+    const timerContainer = document.getElementById('event-timer-container');
+    const display = document.getElementById('countdown-display');
+    const msgLabel = document.getElementById('event-display-msg');
+
+    if (remoteConfig.eventStatus !== 'on' || !remoteConfig.eventDate) {
+        timerContainer.classList.add('hidden');
+        return;
+    }
+
+    timerContainer.classList.remove('hidden');
+    msgLabel.innerText = remoteConfig.eventMsg || "";
+
+    if (countdownInterval) clearInterval(countdownInterval);
+
+    countdownInterval = setInterval(() => {
+        const target = new Date(remoteConfig.eventDate).getTime();
+        const now = new Date().getTime();
+        const diff = target - now;
+
+        if (diff <= 0) {
+            clearInterval(countdownInterval);
+            display.innerText = "EVENT STARTED!";
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        display.innerText = `${days}d ${hours}h ${mins}m ${secs}s`;
+    }, 1000);
+};
+
+// Back Button and Exit Control
+(function() {
+    window.onpopstate = function(event) {
+        handleBackLogic();
+    };
+
+    document.addEventListener("backbutton", function(e) {
+        e.preventDefault();
+        handleBackLogic();
+    }, false);
+
+    function handleBackLogic() {
+    // 1. Check Ball Catch Game Mission Control Popup
+    const controlPopup = document.getElementById('game-control-popup');
+    if (controlPopup && !controlPopup.classList.contains('hidden')) {
+        quitToHome(); 
+        return;
+    }
+
+    // 2. Check Ball Catch Game Screen
+    const ballScreen = document.getElementById('ball-catch-game-screen');
+    if (ballScreen && !ballScreen.classList.contains('hidden')) {
+        if (typeof gameActive !== 'undefined' && gameActive) {
+            showGameControl();
+        } else {
+            closeBallGame();
+        }
+        return;
+    }
+
+    // 3. Check Lucky Spin Game Screen
+    const luckySpinSc = document.getElementById('lucky-spin-game-screen');
+    if (luckySpinSc && !luckySpinSc.classList.contains('hidden')) {
+        closeSpinGame();
+        return;
+    }
+
+    // 4. Check Buy Spin Screen
+    const buySpinSc = document.getElementById('buy-spin-screen');
+    if (buySpinSc && !buySpinSc.classList.contains('hidden')) {
+        closeBuySpinScreen();
+        return;
+    }
+
+    // 5. Check Special Event List Screen
+    const specialEventSc = document.getElementById('special-event-screen');
+    if (specialEventSc && !specialEventSc.classList.contains('hidden')) {
+        closeSpecialEvent();
+        return;
+    }
+
+    // 6. Check Support Screen
+    const support = document.getElementById('support-screen');
+    if (support && !support.classList.contains('hidden')) {
+        closeSupport();
+        return;
+    }
+
+    // 7. Check Roadmap Screen
+    const roadmap = document.getElementById('roadmap-screen');
+    if (roadmap && !roadmap.classList.contains('hidden')) {
+        closeRoadmap();
+        return;
+    }
+
+    // 8. Check Leaderboard Screen
+    const lbScreen = document.getElementById('leaderboard-screen');
+    if (lbScreen && !lbScreen.classList.contains('hidden')) {
+        closeLeaderboardScreen();
+        return;
+    }
+
+    // 9. Check Daily Check-in Screen
+    const checkinScreen = document.getElementById('daily-checkin-screen');
+    if (checkinScreen && !checkinScreen.classList.contains('hidden')) {
+        closeCheckinScreen();
+        return;
+    }
+
+    // 10. Check Change Password Screen
+    const changePassScreen = document.getElementById('change-password-screen');
+    if (changePassScreen && !changePassScreen.classList.contains('hidden')) {
+        closeChangePassword();
+        return;
+    }
+
+    // 11. Check Auth Screens (Forgot/Signup)
+    const forgotScreen = document.getElementById('forgot-screen');
+    const signupScreen = document.getElementById('signup-screen');
+    if ((forgotScreen && !forgotScreen.classList.contains('hidden')) || 
+        (signupScreen && !signupScreen.classList.contains('hidden'))) {
+        showScreen('login-screen');
+        return;
+    }
+
+    // 12. Main App Exit Logic
+    const mainApp = document.getElementById('main-app');
+    if (mainApp && mainApp.style.display === 'block') {
+        if (confirm("Do you want to exit NXRA NETWORK?")) {
+            navigator.app.exitApp();
+        } else {
+            window.history.pushState(null, ""); 
+        }
+    } else {
+        if (confirm("Exit App?")) {
+            navigator.app.exitApp();
+        } else {
+            window.history.pushState(null, ""); 
+        }
+    }
+}
+})();
+
+window.selectRank = async (btn, rankName) => {
+    // Remove active class from all buttons
+    document.querySelectorAll('.rank-btn').forEach(b => b.classList.remove('active'));
+    // Add active class to clicked button
+    btn.classList.add('active');
+    
+    // Call data filter function
+    await fetchAndFilterData(rankName, btn);
+};
+
+window.closeLeaderboardScreen = () => {
+    document.getElementById('leaderboard-screen').classList.add('hidden');
+    document.getElementById('main-app').style.display = 'block';
+};
+
+// Open Roadmap
+window.openRoadmap = () => {
+    // Push state for back button
+    window.history.pushState({ screen: 'roadmap' }, ""); 
+    
+    document.getElementById('main-app').style.display = 'none';
+    document.getElementById('roadmap-screen').classList.remove('hidden');
+    window.scrollTo(0,0);
+};
+
+// Close Roadmap
+window.closeRoadmap = () => {
+    document.getElementById('roadmap-screen').classList.add('hidden');
+    document.getElementById('main-app').style.display = 'block';
+};
+
+
+ window.openSupport = () => {
+    window.history.pushState({ screen: 'support' }, ""); 
+    document.getElementById('main-app').style.display = 'none';
+    document.getElementById('support-screen').classList.remove('hidden');
+    window.scrollTo(0,0);
+};
+
+window.closeSupport = () => {
+    document.getElementById('support-screen').classList.add('hidden');
+    document.getElementById('main-app').style.display = 'block';
+};
+
+
+
+// Upgrade Level Logic
+window.upgradeLevel = async () => {
+    let currentLevel = currentUser.level || 1;
+    let nextLevel = currentLevel + 1;
+    let currentBalance = Number(currentUser.balance) || 0;
+
+    if (currentLevel >= 10) {
+        return showToast("Maximum Level 10 Reached!", "error");
+    }
+
+    // Get cost from Admin Panel settings
+    let nextLevelData = remoteConfig.boostLevels['level_' + nextLevel];
+    if (!nextLevelData) {
+        return showToast("Next level configuration not found!", "error");
+    }
+
+    let cost = Number(nextLevelData.cost);
+
+    if (currentBalance < cost) {
+        return showToast(`Need ${cost} NXRA to Upgrade!`, "error");
+    }
+
+    if (confirm(`Upgrade to Level ${nextLevel} for ${cost} NXRA?`)) {
+        try {
+            const btn = document.getElementById('boost-action-btn');
+            btn.disabled = true;
+            btn.innerText = "UPGRADING...";
+
+            await saveData({
+                balance: currentBalance - cost,
+                level: nextLevel
+            });
+
+            showToast(`Level Upgraded to ${nextLevel}!`);
+            updateLevelUI();
+        } catch (e) {
+            showToast("Upgrade failed!", "error");
+        } finally {
+            document.getElementById('boost-action-btn').innerHTML = '<i class="fas fa-rocket"></i> BOOST';
+            document.getElementById('boost-action-btn').disabled = false;
+        }
+    }
+};
+
+function updateLevelUI() {
+    if (!currentUser) return;
+
+    let currentLevel = currentUser.level || 1;
+    
+    // 1. Update Level Text
+    const levelTextEl = document.getElementById('user-level-text');
+    if (levelTextEl) {
+        levelTextEl.innerText = "Level " + currentLevel;
+    }
+
+    // 2. Growth Rate Calculation based on level reward
+    const growthRateEl = document.getElementById('growth-rate-display');
+    if (growthRateEl && remoteConfig.boostLevels) {
+        let levelData = remoteConfig.boostLevels['level_' + currentLevel];
+        if (levelData) {
+            let totalReward = Number(levelData.reward) || 0;
+            let hourlyRate = (totalReward / 12).toFixed(2);
+            growthRateEl.innerText = `Growth Rate: ${hourlyRate} Points/Hour`;
+        }
+    }
+}
+
+
+
+
+window.openSpecialEvent = () => {
+    // This line adds a record to history so the back button works
+    window.history.pushState({ screen: 'specialEvent' }, ""); 
+    
+    document.getElementById('main-app').style.display = 'none';
+    document.getElementById('special-event-screen').classList.remove('hidden');
+    window.scrollTo(0,0);
+};
+
+window.closeSpecialEvent = () => {
+    document.getElementById('special-event-screen').classList.add('hidden');
+    document.getElementById('main-app').style.display = 'block';
+};
+
+
+
+// Lucky Spin গেম স্ক্রিন খোলার ফাংশন
+window.openSpinGame = async () => {
+    // Adds a record to history for the back button
+    window.history.pushState({ screen: 'luckySpinGame' }, "");
+    
+    document.getElementById('special-event-screen').classList.add('hidden');
+    document.getElementById('lucky-spin-game-screen').classList.remove('hidden');
+    
+    document.getElementById('spin-total-bal').innerText = Number(currentUser.balance).toLocaleString() + " NXRA";
+    
+    const today = new Date().toDateString();
+    const adminLimit = remoteConfig.dailySpinLimit || 5; 
+
+    if (currentUser.lastSpinDate !== today) {
+        await saveData({ 
+            dailySpinsCount: adminLimit, 
+            lastSpinDate: today,
+            lastAdminLimitVersion: adminLimit 
+        });
+        currentUser.dailySpinsCount = adminLimit;
+    } 
+    else if (adminLimit > (currentUser.lastAdminLimitVersion || 0)) {
+        const extraSpins = adminLimit - (currentUser.lastAdminLimitVersion || 0);
+        const updatedSpins = (currentUser.dailySpinsCount || 0) + extraSpins;
+        
+        await saveData({ 
+            dailySpinsCount: updatedSpins,
+            lastAdminLimitVersion: adminLimit 
+        });
+        currentUser.dailySpinsCount = updatedSpins;
+    }
+    
+    document.getElementById('rem-spins-text').innerText = currentUser.dailySpinsCount;
+    drawWheel();
+};
+
+// Lucky Spin গেম স্ক্রিন বন্ধ করার ফাংশন
+window.closeSpinGame = () => {
+    document.getElementById('lucky-spin-game-screen').classList.add('hidden');
+    document.getElementById('special-event-screen').classList.remove('hidden');
+};
+
+
+let isSpinning = false;
+let currentRotation = 0;
+
+window.spinRewards = [100, 5, 20, 50, 1, 15, 80, 10, 60, 2, 40, 25, 90, 3, 70, 30]; 
+
+function drawWheel() {
+    const canvas = document.getElementById('spinCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const centerX = 140;
+    const centerY = 140;
+    const radius = 140;
+    const segments = 16;
+    const step = 360 / segments; 
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i < segments; i++) {
+        const startAngle = (i * step - 90 - step / 2) * Math.PI / 180;
+        const endAngle = ((i + 1) * step - 90 - step / 2) * Math.PI / 180;
+
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+        
+        ctx.fillStyle = (i % 2 === 0) ? "#6C63FF" : "#1a1a2e";
+        ctx.fill();
+        ctx.strokeStyle = "#333";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+      
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        const textAngle = (i * step - 90) * Math.PI / 180; 
+        ctx.rotate(textAngle);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 13px Arial";
+
+     
+        ctx.fillText(window.spinRewards[i], radius - 50, 5); 
+        
+        ctx.restore();
+    }
+}
+
+window.openSpinGame = async () => {
+    window.history.pushState({ screen: 'luckySpinGame' }, "");
+    document.getElementById('special-event-screen').classList.add('hidden');
+    document.getElementById('lucky-spin-game-screen').classList.remove('hidden');
+    
+    document.getElementById('spin-total-bal').innerText = Number(currentUser.balance).toLocaleString() + " NXRA";
+    
+    const today = new Date().toDateString();
+    const adminLimit = remoteConfig.dailySpinLimit || 5; 
+
+    // --- নতুন লজিক: অ্যাডমিন লিমিট বাড়ালে সাথে সাথে আপডেট হবে ---
+    
+    // ১. যদি নতুন দিন হয়, তবে ফুল রিসেট
+    if (currentUser.lastSpinDate !== today) {
+        await saveData({ 
+            dailySpinsCount: adminLimit, 
+            lastSpinDate: today,
+            lastAdminLimitVersion: adminLimit // কত লিমিট দেওয়া হয়েছিল তা মনে রাখা
+        });
+        currentUser.dailySpinsCount = adminLimit;
+    } 
+    // ২. যদি একই দিন হয় কিন্তু অ্যাডমিন স্পিন বাড়িয়ে দেয়
+    else if (adminLimit > (currentUser.lastAdminLimitVersion || 0)) {
+        // নতুন যতগুলো স্পিন বাড়ানো হয়েছে (Difference), শুধু ততটুকু যোগ হবে
+        const extraSpins = adminLimit - (currentUser.lastAdminLimitVersion || 0);
+        const updatedSpins = (currentUser.dailySpinsCount || 0) + extraSpins;
+        
+        await saveData({ 
+            dailySpinsCount: updatedSpins,
+            lastAdminLimitVersion: adminLimit 
+        });
+        currentUser.dailySpinsCount = updatedSpins;
+    }
+    
+    document.getElementById('rem-spins-text').innerText = currentUser.dailySpinsCount;
+    drawWheel();
+};
+
+// স্পিন শুরু করার মেইন ফাংশন
+window.startSpinning = async () => {
+    if (isSpinning) return;
+    
+    let spinsLeft = currentUser.dailySpinsCount || 0;
+    if (spinsLeft <= 0) {
+        return showToast("No spins left! Come back tomorrow.", "error");
+    }
+
+    isSpinning = true;
+    const btn = document.getElementById('spin-start-btn');
+    btn.disabled = true;
+    btn.innerText = "SPINNING...";
+
+    // --- ১. স্পিন সাউন্ড প্লে করা ---
+    spinSound.currentTime = 0; 
+    spinSound.play().catch(e => console.log("Audio play failed"));
+
+    // --- ২. লাক কন্ট্রোল লজিক ---
+    let luckCounter = parseInt(localStorage.getItem('spin_luck_counter') || '0');
+    let randomIdx;
+    const threshold = 20; 
+
+    let lowIndices = [];
+    let highIndices = [];
+
+    window.spinRewards.forEach((val, idx) => {
+        if (val <= threshold) lowIndices.push(idx);
+        else highIndices.push(idx);
+    });
+
+    if (luckCounter < 5) {
+        randomIdx = lowIndices[Math.floor(Math.random() * lowIndices.length)];
+        localStorage.setItem('spin_luck_counter', luckCounter + 1);
+    } 
+    else {
+        randomIdx = highIndices[Math.floor(Math.random() * highIndices.length)];
+        localStorage.setItem('spin_luck_counter', '0');
+    }
+
+    const reward = window.spinRewards[randomIdx];
+
+    const step = 22.5; 
+    const targetDegree = (360 - (randomIdx * step));
+    const totalRotation = currentRotation + (360 * 10) + (targetDegree - (currentRotation % 360) + 360) % 360;
+    
+    currentRotation = totalRotation;
+    document.getElementById('main-wheel').style.transform = `rotate(${totalRotation}deg)`;
+
+    // ৪ সেকেন্ড পর যখন চাকা থামবে
+    setTimeout(async () => {
+        // --- ৩. সাউন্ড কন্ট্রোল (এখানেই নতুন কোডটি বসানো হয়েছে) ---
+        
+        // স্পিন সাউন্ড বন্ধ করা
+        spinSound.pause();
+        spinSound.currentTime = 0;
+
+        // উইন সাউন্ড প্লে করা
+        winSound.play().catch(e => console.log("Audio play failed"));
+
+        // ২ সেকেন্ড পর উইন সাউন্ড অটোমেটিক বন্ধ করে দেওয়া
+        setTimeout(() => {
+            winSound.pause();
+            winSound.currentTime = 0;
+        }, 2000); 
+
+        // --- ৪. ব্যালেন্স এবং UI আপডেট করা ---
+        isSpinning = false;
+        btn.disabled = false;
+        btn.innerText = "START SPIN NOW";
+
+        const newBal = Number(currentUser.balance) + reward;
+        await saveData({
+            balance: newBal,
+            dailySpinsCount: spinsLeft - 1,
+            lastAdminLimitVersion: remoteConfig.dailySpinLimit || 5 
+        });
+
+        document.getElementById('spin-total-bal').innerText = newBal.toLocaleString() + " NXRA";
+        document.getElementById('rem-spins-text').innerText = spinsLeft - 1;
+
+        showToast(`Congratulations! You won ${reward} NXRA!`, "success");
+        if (typeof payReferralCommission === "function") payReferralCommission(reward);
+    }, 4000); // এটি ৪ সেকেন্ডের টাইমার
+};
+
+window.openBuySpinScreen = () => {
+    window.history.pushState({ screen: 'buySpin' }, ""); 
+    document.getElementById('buy-spin-screen').classList.remove('hidden');
+    document.getElementById('buy-spin-amount').value = ""; // রিসেট
+    document.getElementById('total-spin-cost').innerText = "0";
+
+    document.getElementById('display-spin-price').innerText = `Price: ${remoteConfig.spinPrice || 10} NXRA / Spin`;
+
+};
+
+window.closeBuySpinScreen = () => {
+    document.getElementById('buy-spin-screen').classList.add('hidden');
+};
+
+window.calculateSpinCost = () => {
+    // ইনপুট বক্স থেকে এমাউন্ট নেওয়া
+    const amountField = document.getElementById('buy-spin-amount');
+    const costDisplay = document.getElementById('total-spin-cost');
+    
+    if (amountField && costDisplay) {
+        const amount = parseInt(amountField.value) || 0;
+        // ১টি স্পিনের দাম ১০ কয়েন
+        const total = amount * (remoteConfig.spinPrice || 10); 
+        // স্ক্রিনে দামটি দেখানো
+        costDisplay.innerText = total.toLocaleString();
+    }
+};
+
+window.handleBuySpins = async () => {
+    const amountInput = document.getElementById('buy-spin-amount');
+    const amount = parseInt(amountInput.value);
+    
+    // এমাউন্ট চেক করা
+    if (!amount || amount <= 0) {
+        return showToast("Please enter a valid amount!", "error");
+    }
+
+    const totalCost = amount * (remoteConfig.spinPrice || 10); 
+    const currentBal = Number(currentUser.balance) || 0;
+
+    // ব্যালেন্স চেক করা
+    if (currentBal < totalCost) {
+        return showToast("Insufficient balance to buy spins!", "error");
+    }
+
+    // পপ-আপ ছাড়া সরাসরি কেনা শুরু হবে
+    try {
+        const newBal = currentBal - totalCost;
+        const newSpins = (currentUser.dailySpinsCount || 0) + amount;
+
+        // ডাটাবেসে সেভ করা
+        await saveData({
+            balance: newBal,
+            dailySpinsCount: newSpins
+        });
+
+        // সাকসেস মেসেজ (টোস্ট/টেক্সট মেসেজ আকারে শো করবে)
+        showToast(`Successfully purchased ${amount} spins!`, "success");
+        
+        // UI আপডেট করা
+        if(document.getElementById('rem-spins-text')) {
+            document.getElementById('rem-spins-text').innerText = newSpins;
+        }
+        if(document.getElementById('spin-total-bal')) {
+            document.getElementById('spin-total-bal').innerText = newBal.toLocaleString() + " NXRA";
+        }
+        
+        // স্ক্রিন বন্ধ করা
+        closeBuySpinScreen();
+        
+    } catch (e) {
+        showToast("Purchase failed! Try again.", "error");
+    }
+};
+
+
+let gameScore = 0, gameTime = 60, gameActive = false;
+let gameInterval, spawnInterval, timerInterval;
+let gameCanvas, ctx;
+let basket = { x: 0, w: 90, h: 25 };
+let balls = [];
+
+window.openBallGame = async () => {
+    window.history.pushState({ screen: 'ballGame' }, "");
+    document.getElementById('special-event-screen').classList.add('hidden');
+    document.getElementById('ball-catch-game-screen').classList.remove('hidden');
+    
+    // Set background to Home mode
+    document.getElementById('game-bg-layer').className = 'bg-home';
+
+    const today = new Date().toDateString();
+    if (currentUser.lastGameDate !== today) {
+        await saveData({ dailyGamePlays: 10, lastGameDate: today });
+        currentUser.dailyGamePlays = 10;
+    }
+
+    document.getElementById('game-reward-total').innerText = (currentUser.gamePoints || 0).toLocaleString();
+    document.getElementById('game-plays-left').innerText = currentUser.dailyGamePlays || 0;
+    initCanvas();
+};
+
+window.startBallGame = () => {
+    // 1. Check if user has plays left
+    if ((currentUser.dailyGamePlays || 0) <= 0) {
+        return showToast("No missions left today!", "error");
+    }
+    
+    // 2. IMPORTANT: This line allows the back button to show the popup instead of exiting
+    window.history.pushState({ screen: 'ballGameActive' }, "");
+    
+    // 3. UI Setup
+    document.getElementById('game-bg-layer').className = 'bg-playing';
+    document.getElementById('game-overlay').classList.add('hidden');
+    
+    // 4. Reset Game Variables
+    gameScore = 0; 
+    gameTime = 60; 
+    balls = []; 
+    gameActive = true;
+    document.getElementById('game-score').innerText = "0";
+
+    // 5. Start Game Loops
+    gameInterval = setInterval(updateGame, 20);
+    
+    spawnInterval = setInterval(() => {
+        const types = [
+            { c: '#6C63FF', p: 5 }, 
+            { c: '#f1c40f', p: 10 }, 
+            { c: '#00d2ff', p: 20 }, 
+            { c: '#ff4757', p: -50, f: true }
+        ];
+        let type = types[Math.floor(Math.random() * types.length)];
+        balls.push({ 
+            x: Math.random() * (gameCanvas.width - 30) + 15, 
+            y: -20, 
+            r: 12, 
+            s: 4 + Math.random() * 5, 
+            ...type 
+        });
+    }, 550);
+    
+    // 6. Start Timer
+    timerInterval = setInterval(() => {
+        gameTime--;
+        let displaySec = gameTime < 10 ? '0' + gameTime : gameTime;
+        document.getElementById('game-timer').innerText = `0:${displaySec}`;
+        
+        if (gameTime <= 0) {
+            endGame();
+        }
+    }, 1000);
+};
+
+function endGame() {
+    gameActive = false;
+    // Reset background to Home mode
+    document.getElementById('game-bg-layer').className = 'bg-home';
+    
+    clearInterval(gameInterval); clearInterval(spawnInterval); clearInterval(timerInterval);
+    document.getElementById('game-overlay').classList.remove('hidden');
+    document.getElementById('start-view').classList.add('hidden');
+    document.getElementById('claim-view').classList.remove('hidden');
+    document.getElementById('final-result-text').innerText = gameScore;
+    document.getElementById('claim-btn').disabled = false;
+}
+
+window.claimGamePoints = async () => {
+    let btn = document.getElementById('claim-btn');
+    if(btn.disabled) return;
+    btn.disabled = true; btn.innerText = "Saving...";
+
+    try {
+        const newGamePoints = (currentUser.gamePoints || 0) + gameScore;
+        const newPlays = (currentUser.dailyGamePlays || 0) - 1;
+        await saveData({ gamePoints: newGamePoints, dailyGamePlays: newPlays });
+        
+        currentUser.gamePoints = newGamePoints;
+        currentUser.dailyGamePlays = newPlays;
+
+        document.getElementById('game-reward-total').innerText = newGamePoints.toLocaleString();
+        document.getElementById('game-plays-left').innerText = newPlays;
+
+        showToast("Points added to game wallet!");
+        document.getElementById('claim-view').classList.add('hidden');
+        document.getElementById('start-view').classList.remove('hidden');
+    } catch(e) { 
+        showToast("Error saving points", "error");
+        btn.disabled = false;
+    }
+};
+
+function initCanvas() {
+    gameCanvas = document.getElementById('gameCanvas');
+    ctx = gameCanvas.getContext('2d');
+    gameCanvas.width = window.innerWidth;
+    gameCanvas.height = document.getElementById('game-area').offsetHeight;
+    basket.x = gameCanvas.width / 2 - basket.w / 2;
+
+    gameCanvas.addEventListener('touchmove', (e) => {
+        if (!gameActive) return;
+        basket.x = e.touches[0].clientX - gameCanvas.getBoundingClientRect().left - basket.w / 2;
+        if (basket.x < 0) basket.x = 0;
+        if (basket.x > gameCanvas.width - basket.w) basket.x = gameCanvas.width - basket.w;
+    });
+}
+
+function updateGame() {
+    ctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
+    ctx.fillStyle = '#6C63FF';
+    ctx.beginPath();
+    ctx.roundRect(basket.x, gameCanvas.height - 50, basket.w, basket.h, 10);
+    ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.stroke();
+
+    for (let i = balls.length - 1; i >= 0; i--) {
+        let b = balls[i]; b.y += b.s;
+        ctx.fillStyle = b.c;
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+        if(b.f) { ctx.fillStyle = "white"; ctx.font = "12px Arial"; ctx.fillText("🔥", b.x - 7, b.y + 5); }
+
+        if (b.y + b.r > gameCanvas.height - 50 && b.y < gameCanvas.height - 25 && b.x > basket.x && b.x < basket.x + basket.w) {
+            gameScore += b.p; if(gameScore < 0) gameScore = 0;
+            document.getElementById('game-score').innerText = gameScore;
+            balls.splice(i, 1); continue;
+        }
+        if (b.y > gameCanvas.height) balls.splice(i, 1);
+    }
+}
+
+window.closeBallGame = () => {
+    document.getElementById('game-bg-layer').className = 'bg-home';
+    document.getElementById('ball-catch-game-screen').classList.add('hidden');
+    document.getElementById('special-event-screen').classList.remove('hidden');
+};
+
+
+
+
+// 1. Show the popup when back is pressed
+window.showGameControl = () => {
+    if (!gameActive) return;
+    
+    // Pause intervals
+    gameActive = false;
+    clearInterval(gameInterval);
+    clearInterval(spawnInterval);
+    clearInterval(timerInterval);
+    
+    // Show the popup and the main overlay area
+    const controlPopup = document.getElementById('game-control-popup');
+    const gameOverlay = document.getElementById('game-overlay');
+    
+    if(controlPopup) controlPopup.classList.remove('hidden');
+    if(gameOverlay) gameOverlay.classList.remove('hidden');
+};
+
+// 2. Resume button function
+window.resumeMission = () => {
+    document.getElementById('game-control-popup').classList.add('hidden');
+    document.getElementById('game-overlay').classList.add('hidden');
+    gameActive = true;
+    
+    // Restart timer loops
+    gameInterval = setInterval(updateGame, 20);
+    spawnInterval = setInterval(() => {
+        const types = [{ c: '#6C63FF', p: 5 }, { c: '#f1c40f', p: 10 }, { c: '#00d2ff', p: 20 }, { c: '#ff4757', p: -50, f: true }];
+        let type = types[Math.floor(Math.random() * types.length)];
+        balls.push({ x: Math.random() * (gameCanvas.width - 30) + 15, y: -20, r: 12, s: 4 + Math.random() * 5, ...type });
+    }, 550);
+    
+    timerInterval = setInterval(() => {
+        gameTime--;
+        let displaySec = gameTime < 10 ? '0' + gameTime : gameTime;
+        document.getElementById('game-timer').innerText = `0:${displaySec}`;
+        if (gameTime <= 0) endGame();
+    }, 1000);
+};
+
+// 3. Reset button function
+window.restartMission = () => {
+    document.getElementById('game-control-popup').classList.add('hidden');
+    startBallGame(); 
+};
+
+// 4. Home button function
+window.quitToHome = () => {
+    // Stop all game actions
+    gameActive = false;
+    clearInterval(gameInterval);
+    clearInterval(spawnInterval);
+    clearInterval(timerInterval);
+    
+    // Reset background to Home mode
+    document.getElementById('game-bg-layer').className = 'bg-home';
+
+    // Hide popup and Claim view
+    document.getElementById('game-control-popup').classList.add('hidden');
+    document.getElementById('claim-view').classList.add('hidden');
+
+    // Show the Start Mission overlay (First Image view)
+    document.getElementById('game-overlay').classList.remove('hidden');
+    document.getElementById('start-view').classList.remove('hidden');
+
+    // Clear the game canvas so old balls are removed
+    if(ctx) ctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
+    
+    showToast("Mission cancelled");
+};
+
+
+</script>
+        
+</body>
+</html>
